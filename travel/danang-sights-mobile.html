@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f5f7" />
+  <title>다낭 관광지 소개</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --ink: #1a1d21;
+      --muted: #5c6570;
+      --line: #e4e7eb;
+      --accent: #0b5fff;
+      --accent-soft: #e8f0ff;
+      --gain: #0a7a3e;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      margin-bottom: 10px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.03em; }
+    .sub { color: var(--muted); margin: 0 0 16px; font-size: 13px; }
+    .panel, .card, .note {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .panel { padding: 14px; margin-bottom: 12px; }
+    .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .kpi { padding: 12px 14px; }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-value { font-size: 20px; font-weight: 700; margin-top: 2px; letter-spacing: -0.03em; }
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      min-height: 40px;
+    }
+    .chip.on {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    input[type="search"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 16px;
+    }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .place { padding: 14px; }
+    .place-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .name { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+    .local { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .daytag {
+      flex: 0 0 auto;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .why { margin: 8px 0 0; font-size: 14px; }
+    .tip { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+    .meta { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .maps {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 32px;
+    }
+
+    .place.on { border-color: var(--accent); }
+    .map-card { padding: 14px; margin-bottom: 12px; }
+    .map-card h2 { font-size: 15px; margin: 0 0 6px; }
+    .map-box { position: relative; touch-action: none; }
+    .map-toolbar {
+      touch-action: manipulation;
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .map-toolbar button {
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 0 8px;
+    }
+    .off-row { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .off-row[hidden] { display: none; }
+    .off-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      background: #fff;
+      text-align: left;
+      color: inherit;
+    }
+    .off-item strong { display: block; font-size: 14px; }
+    .off-item span { color: var(--muted); }
+    #area-map { cursor: grab; touch-action: none; width: 100%; height: auto; display: block; }
+    #area-map.is-panning { cursor: grabbing; }
+    #area-map .map-sea { fill: #d7e8f6; }
+    #area-map .map-ctx path { fill: #e8ebef; stroke: #c5cbd3; stroke-width: 0.6; pointer-events: none; }
+    #area-map .map-area path { fill: #edeff2; stroke: #c5cbd3; stroke-width: 1; pointer-events: none; }
+    #area-map .map-sight { cursor: pointer; }
+    #area-map .map-sight-dot { fill: var(--accent); stroke: #fff; stroke-width: 1.5; }
+    #area-map .map-sight-num { font-size: 9px; font-weight: 700; fill: #fff; pointer-events: none; }
+    #area-map .map-sight-name { font-size: 10px; font-weight: 600; fill: var(--ink); pointer-events: none; }
+    .empty { text-align: center; color: var(--muted); padding: 28px 12px; }
+    .note { margin-top: 16px; padding: 14px; font-size: 12px; color: var(--muted); }
+    .note p { margin: 0 0 8px; font-size: 12px; }
+    .note p:last-child { margin: 0; }
+    .to-top {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 40;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .to-top[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="travel.html">← travel</a>
+    <h1>다낭 관광지 소개</h1>
+    <p class="sub"><a href="danang-itinerary-mobile.html">여행 초안</a>에 넣은 장소 · 멜리아 빈펄 리버프런트 · 2027-03</p>
+
+    <div class="kpis">
+      <div class="card kpi"><div class="kpi-label">표시</div><div class="kpi-value" id="kpiCount">0곳</div></div>
+      <div class="card kpi"><div class="kpi-label">예약이 필요한 곳</div><div class="kpi-value" id="kpiBook">0곳</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="chips" id="chips"></div>
+      <input id="q" type="search" placeholder="이름, 동네, 키워드" enterkeyhint="search" />
+    </div>
+
+    <div class="card map-card">
+      <h2>그날의 위치</h2>
+      <p class="sub" style="margin:0 0 8px">날짜를 고르면 핀이 바뀐다. 번호를 누르면 아래 소개로 간다. 두 손가락으로 확대, 끌어서 이동.</p>
+      <div class="map-box">
+        <div class="map-toolbar">
+          <button type="button" id="mapZoomIn" aria-label="확대">+</button>
+          <button type="button" id="mapZoomOut" aria-label="축소">−</button>
+          <button type="button" id="mapZoomReset" aria-label="원래 크기">맞춤</button>
+        </div>
+        <svg id="area-map" viewBox="0 0 720 700" role="img" aria-label="다낭 시 지도"></svg>
+      </div>
+      <div class="off-row" id="offRow" hidden></div>
+    </div>
+
+    <div class="list" id="list"></div>
+
+    <section class="note">
+      <p>일정 초안의 장소만 실었다. 입장료·시간은 공식 사이트에서 다시 본다. 바나힐은 이번 일정에 없다.</p>
+      <p>카드의 지도 링크는 장소명 검색이다. 실시간 위치·줄 정보가 아니다.</p>
+      <p>시 지도는 식당 페이지와 같은 행정구역이다. 핀은 대략 위치. 호이안은 시 밖이라 지도 아래 칸에 둔다.</p>
+
+    </section>
+  </div>
+
+  <button type="button" class="to-top" id="toTop" hidden aria-label="맨 위로">↑</button>
+
+  <script>
+    const DAYS = [
+      { id: "전체", label: "전체" },
+      { id: "9", label: "9 시내" },
+      { id: "10", label: "10 오행산" },
+      { id: "11", label: "11 호이안" },
+      { id: "12", label: "12 선트라" },
+      { id: "13", label: "13 출국" }
+    ];
+
+    const MAP_GEO = {
+      w: 720,
+      h: 700,
+      context: [
+        "M299.3,482.9L274.8,406.0L258.1,417.8L258.8,424.9L252.7,423.4L258.1,446.2L247.3,461.9L236.0,469.5L232.8,477.3L238.7,493.8L226.5,506.6L235.4,506.6L240.3,511.3L241.8,516.3L253.8,526.9L243.7,536.6L225.2,544.6L223.4,582.6L228.7,581.2L238.5,585.6L247.2,585.9L255.5,581.6L288.2,585.0L293.4,581.4L285.7,575.8L287.6,572.7L321.9,563.6L355.5,538.4L364.5,524.0L368.2,535.2L365.8,539.9L367.7,548.2L362.7,546.7L361.7,556.0L359.6,556.2L359.7,571.1L351.7,580.0L353.3,599.6L358.4,599.4L358.2,605.3L354.5,608.9L351.6,618.2L354.2,629.2L363.3,632.1L363.6,641.1L370.3,642.4L384.2,624.6L385.0,616.5L382.8,611.9L370.9,611.4L368.9,606.1L381.8,603.1L401.3,589.3L403.7,578.4L399.4,569.0L409.2,554.3L411.8,534.7L424.5,522.5L446.1,535.0L451.1,526.7L445.5,519.8L428.1,516.3L425.0,506.5L411.7,494.9L398.7,495.0L374.1,504.7L373.6,494.8L370.4,490.9L365.6,490.7L365.6,487.5L362.6,485.4L365.9,483.3L354.5,464.8L353.3,469.4L349.6,466.7L346.7,469.7L348.2,500.6L343.1,505.0L320.7,507.5L314.5,510.6L306.5,504.4Z",
+        "M271.5,408.4L265.7,391.4L263.2,389.7L265.5,384.9L265.0,377.1L245.2,365.0L250.0,357.7L202.9,326.1L178.8,302.6L159.7,278.6L154.2,266.7L156.5,260.8L161.2,261.2L161.8,259.4L151.2,256.3L141.5,245.6L138.9,241.1L134.7,215.0L142.8,194.9L145.7,194.0L151.3,199.2L160.5,200.4L167.5,197.9L174.6,189.4L175.6,184.7L172.0,180.4L168.4,167.6L168.5,155.1L176.2,140.3L188.2,136.2L193.5,137.7L194.3,142.8L198.4,147.0L202.4,148.1L210.5,145.4L211.2,136.5L205.9,134.8L204.0,129.0L212.0,117.3L208.7,108.7L210.7,98.5L209.0,90.7L216.5,70.0L232.1,67.5L238.8,60.2L243.7,62.4L248.0,60.1L260.7,60.7L265.8,57.6L267.4,50.5L275.1,43.4L288.0,46.1L293.1,41.4L306.2,42.4L309.8,45.8L313.6,45.8L310.9,33.9L313.0,31.4L314.3,18.0L299.1,24.2L268.1,29.4L259.1,35.9L241.2,34.4L231.2,29.6L219.8,29.5L214.8,35.7L200.1,44.0L186.1,47.2L178.6,58.4L143.7,86.8L129.4,92.6L103.1,90.6L89.3,80.5L84.5,82.1L77.7,79.4L70.2,82.3L61.0,89.5L60.4,94.7L57.3,96.4L59.9,104.7L59.3,119.0L64.4,140.4L61.1,151.5L64.2,156.5L62.9,173.4L59.1,186.5L46.6,195.9L43.6,204.6L63.7,204.0L66.3,212.2L64.2,225.8L67.3,230.7L64.8,234.5L64.8,244.5L68.9,251.7L75.4,279.5L83.4,292.3L104.1,283.0L110.3,272.9L124.9,266.8L125.9,268.7L124.7,279.2L111.8,285.3L112.6,287.8L117.4,288.6L117.9,291.5L116.9,295.2L113.7,295.7L113.9,301.9L109.9,304.8L120.1,309.6L127.8,322.7L137.1,324.7L143.9,334.0L141.8,335.7L127.5,328.8L116.4,328.9L117.7,337.0L113.8,351.9L119.8,364.5L120.2,390.5L137.9,392.2L146.4,394.9L154.0,402.4L161.9,401.6L158.4,426.3L149.6,436.0L147.6,441.6L163.8,459.4L172.1,464.9L181.3,479.7L189.6,476.3L205.2,475.2L225.1,482.0L226.8,477.8L232.8,477.3L236.0,469.5L247.3,461.9L258.1,446.2L252.7,423.4L258.8,424.9L258.1,417.8Z",
+      ],
+      areas: {
+        "Hai Chau": { d: "M412.3,495.3L418.6,480.2L416.6,461.6L413.2,453.0L400.2,433.0L396.3,423.7L394.5,361.1L382.7,316.4L368.5,323.2L362.6,330.9L357.9,334.0L345.5,336.0L346.2,341.3L349.5,339.4L357.6,342.9L359.5,345.6L356.4,355.1L344.3,364.6L353.4,373.2L358.8,368.7L364.5,396.8L359.7,421.9L354.3,430.8L351.8,422.2L349.1,420.3L340.5,421.6L340.3,420.5L343.4,419.8L339.3,409.6L332.5,398.9L311.2,399.9L310.7,406.7L303.8,414.0L305.1,418.6L297.5,423.2L318.9,474.9L299.3,482.9L306.5,504.4L316.3,511.2L320.7,507.5L342.6,505.1L347.7,501.6L348.2,485.7L346.9,480.2L348.4,475.6L346.7,469.7L349.6,466.7L353.3,469.4L354.5,464.8L365.9,483.3L362.6,485.4L365.6,487.5L365.6,490.7L370.4,490.9L373.6,494.8L374.1,504.7L390.0,499.7L398.7,495.0L405.2,493.8Z", cx: 357.6, cy: 437.3 },
+        "Thanh Khe": { d: "M299.3,482.9L318.9,474.9L297.5,423.2L305.1,418.6L303.8,414.0L310.7,406.7L311.2,399.9L332.5,398.9L339.3,409.6L343.4,419.8L340.3,420.5L340.5,421.6L349.1,420.3L351.8,422.2L354.3,430.8L359.7,421.9L364.5,396.8L358.8,368.7L353.4,373.2L344.3,364.6L338.9,367.9L338.1,371.7L332.9,374.2L318.4,376.8L308.3,376.4L272.5,368.5L250.0,357.7L245.2,365.0L265.0,377.1L265.5,384.9L263.2,389.7L265.7,391.4L271.5,408.4L274.8,406.0Z", cx: 309.2, cy: 404.2 },
+        "Son Tra": { d: "M401.3,434.4L415.9,434.0L423.0,427.2L448.2,420.1L446.0,408.7L444.8,382.1L447.5,360.0L453.3,337.0L458.0,328.3L462.0,315.8L473.6,303.6L482.7,300.8L488.3,303.0L492.8,311.7L498.6,316.9L497.9,319.5L503.5,317.4L503.6,313.7L505.5,311.6L512.2,309.5L519.2,313.9L524.8,312.4L528.4,314.1L544.8,296.5L558.6,291.6L562.4,292.8L567.7,291.5L578.9,295.7L582.2,304.0L581.3,308.6L587.4,315.0L594.8,317.5L600.5,315.1L604.6,311.1L602.7,290.6L605.3,279.5L608.8,273.8L620.2,272.9L631.6,262.7L646.6,265.9L653.7,264.0L660.3,258.0L676.3,259.7L674.2,256.1L675.7,254.6L675.2,251.0L670.5,248.4L665.3,240.3L657.8,233.5L652.7,220.1L639.9,199.5L633.8,196.5L631.4,192.9L626.0,192.9L622.2,189.4L619.9,189.6L615.6,195.1L612.4,196.3L610.1,204.1L611.5,213.2L604.3,223.0L605.8,239.9L601.6,243.5L592.7,245.8L585.8,241.7L579.4,240.5L561.9,217.3L546.7,209.0L536.8,207.4L533.5,208.4L523.6,212.4L520.0,217.7L516.3,219.4L506.8,214.9L502.8,207.1L503.6,206.2L500.8,205.1L503.2,203.7L503.2,201.8L498.8,201.3L492.4,195.9L483.3,183.8L480.1,173.0L476.3,168.4L474.6,168.9L471.8,166.4L457.1,163.5L451.3,160.8L442.6,162.9L433.4,170.7L433.1,174.1L427.9,177.4L422.6,175.5L415.1,182.0L408.2,175.3L404.6,176.0L404.1,179.6L407.3,184.6L406.6,191.1L408.1,193.9L402.5,198.1L402.5,207.1L399.9,212.8L396.6,216.9L390.2,215.1L389.1,219.7L382.0,225.2L379.4,230.8L380.5,238.1L382.4,240.4L380.7,243.5L375.2,245.2L370.4,241.4L365.7,241.1L359.7,250.0L363.2,251.7L372.3,264.5L374.6,264.7L374.1,259.1L375.3,256.0L382.2,251.6L384.3,253.3L385.3,257.5L392.1,262.9L404.1,261.6L408.8,264.2L407.9,266.9L410.1,264.6L412.1,268.6L423.1,271.1L425.9,275.2L428.7,273.3L433.5,273.5L433.9,275.9L430.1,278.6L433.8,289.1L434.5,296.8L420.5,325.4L415.0,320.3L418.4,312.1L415.4,301.4L427.9,297.3L422.5,288.2L419.5,290.6L419.3,293.4L420.3,294.2L421.4,290.6L425.6,295.7L411.7,300.9L397.4,308.9L394.9,308.7L392.8,304.0L400.0,302.5L396.8,281.3L388.9,282.8L385.3,285.4L387.8,304.6L390.3,305.9L392.2,304.0L394.1,308.5L391.6,309.2L390.5,312.4L382.7,316.4L386.2,332.9L393.8,356.6L395.8,419.9Z", cx: 500.0, cy: 310.0 },
+        "Ngu Hanh Son": { d: "M370.3,642.4L371.7,649.7L379.3,663.6L390.0,673.1L390.3,681.9L403.2,680.1L404.6,669.6L409.0,665.6L417.7,661.4L428.0,650.2L430.5,646.2L430.4,640.7L445.8,634.6L463.0,632.8L463.5,629.3L467.4,629.0L467.1,632.5L470.9,634.4L482.6,657.8L486.8,658.8L493.6,654.4L500.7,654.3L499.9,662.8L505.2,668.4L504.5,672.9L511.9,673.7L514.0,663.5L526.6,664.0L536.3,662.4L552.5,654.0L505.3,562.4L478.2,503.2L459.2,457.3L448.2,420.1L423.0,427.2L415.9,434.0L401.3,434.4L413.2,453.0L416.6,461.6L418.6,480.2L412.3,495.3L425.0,506.5L428.1,516.3L445.5,519.8L451.1,526.7L450.4,530.6L446.1,535.0L428.6,526.2L424.5,522.5L411.8,534.7L409.2,554.3L399.4,569.0L403.7,578.4L403.5,584.6L401.3,589.3L381.8,603.1L368.9,606.1L370.9,611.4L382.8,611.9L385.0,616.5L384.2,624.6Z", cx: 435.7, cy: 560.4 },
+      },
+      marks: [
+        { n: "미케 비치", x: 446.2, y: 413.7 },
+        { n: "호텔", x: 412, y: 398 },
+        { n: "한시장", x: 385.8, y: 390.1 },
+        { n: "용다리", x: 395.9, y: 408.5 },
+        { n: "대리석 산", x: 486.4, y: 557.7 },
+        { n: "선트라 반도", x: 524.2, y: 264.4 },
+        { n: "다낭 공항", x: 325.4, y: 453.0 },
+      ]
+    };
+
+    const PLACES = [
+      {
+        nameKo: "호텔 수영장",
+        name: "Melia Vinpearl Danang Riverfront",
+        days: ["9", "10", "11", "12", "13"],
+        area: "선트라",
+        book: false,
+        bookLabel: "숙소",
+        from: "341 Trần Hưng Đạo, An Hải Bắc",
+        query: "Melia Vinpearl Danang Riverfront",
+        pin: "호텔",
+        x: 412, y: 398,
+        why: "한강 동편 5성. 미케까지 안 가도 수영이 된다. 입국 피로·오행산·호이안 사이 쉬는 축이다.",
+        tip: "한낮 자외선. 음주 수영은 패스. 방은 14일까지라 13일도 수영장. Grab 핀은 Melia 로비."
+      },
+      {
+        nameKo: "미케 해변",
+        name: "My Khe Beach",
+        days: ["9"],
+        area: "선트라",
+        book: false,
+        bookLabel: "해변",
+        from: "호텔에서 동쪽으로 15–20분",
+        query: "My Khe Beach Da Nang",
+        pin: "미케",
+        x: 446.2, y: 413.7,
+        why: "다낭의 긴 시티 비치. 모래가 곱고 3월이면 수영이 된다. 숙소가 강변이라 바다가 고플 때 걷는다.",
+        tip: "그늘이 적다. 귀중품은 모래 위에 두지 않는다. 수영은 호텔 풀이 편하다."
+      },
+      {
+        nameKo: "한시장",
+        name: "Cho Han / Han Market",
+        days: ["9"],
+        area: "하이쩌우",
+        book: false,
+        bookLabel: "시장",
+        from: "호텔에서 다리 건너 10–15분",
+        query: "Han Market Da Nang",
+        pin: "한시장",
+        x: 385.8, y: 390.1,
+        why: "시내 중앙 시장. 과일·커피·기념품. 흥정이 기본이다.",
+        tip: "첫 가격의 절반부터. 출국 날 아침보다 9일이 낫다."
+      },
+      {
+        nameKo: "용다리",
+        name: "Cau Rong / Dragon Bridge",
+        days: ["9"],
+        area: "하이쩌우",
+        book: false,
+        bookLabel: "산책",
+        from: "호텔에서 걸어 15–20분",
+        query: "Dragon Bridge Da Nang",
+        pin: "용다리",
+        x: 395.9, y: 408.5,
+        why: "한강을 가로지르는 용 모양 다리. 다낭의 표지다. 불·물 쇼는 보통 토·일 21시.",
+        tip: "이번 출국이 토 23시라 불쇼는 못 본다. 9일은 낮·저녁 겉만."
+      },
+      {
+        nameKo: "한강 산책",
+        name: "Song Han / Bach Dang",
+        days: ["9"],
+        area: "하이쩌우",
+        book: false,
+        bookLabel: "산책",
+        from: "용다리 양쪽 강변",
+        query: "Bach Dang Da Nang",
+        pin: "한강",
+        x: 400, y: 400,
+        why: "강변 산책로. 다리 사진, 저녁 바람. 시내를 한바퀴 도는 축이다.",
+        tip: "해 질 때. 오토바이 도로와 보도를 구분한다."
+      },
+      {
+        nameKo: "다낭 대성당",
+        name: "Da Nang Cathedral",
+        days: ["9"],
+        area: "하이쩌우",
+        book: false,
+        bookLabel: "겉보기",
+        from: "한시장 근처",
+        query: "Da Nang Cathedral",
+        pin: "성당",
+        x: 370, y: 420,
+        why: "분홍 벽돌 성당. 시내 한가운데 표지. 미사는 시간에 맞춰 들어가고, 평소에는 겉으로 충분하다.",
+        tip: "9일 시장과 이어서. 내부 예배 중에는 관광을 줄인다."
+      },
+      {
+        nameKo: "안트엉 거리",
+        name: "An Thuong",
+        days: ["9"],
+        area: "선트라",
+        book: false,
+        bookLabel: "식당가",
+        from: "호텔에서 동쪽으로 15–20분",
+        query: "An Thuong Da Nang",
+        pin: "안트엉",
+        x: 450, y: 428,
+        why: "해변 바로 뒤 골목. 카페·분짜·해산물. 숙소는 강변이라 선택이어도 된다.",
+        tip: "호객 메뉴판은 가격을 먼저 본다. 저녁은 트란흥다오 쪽이 가깝다."
+      },
+      {
+        nameKo: "오행산 (대리석 산)",
+        name: "Ngu Hanh Son / Marble Mountains",
+        days: ["10"],
+        area: "응우한선",
+        book: true,
+        bookLabel: "입장권",
+        from: "호텔에서 남쪽 15–25분",
+        query: "Marble Mountains Da Nang",
+        pin: "오행산",
+        x: 486.4, y: 557.7,
+        why: "대리석 봉우리에 동굴 사원과 전망대가 있다. 계단이 많다. 다낭과 호이안 사이에 있다.",
+        tip: "10일 정오 전후 끝내고, 점심은 호텔로 돌아와 13시 넘어서. 대리석 가게 호객은 거절. 엘리베이터 있는 봉우리도 있다."
+      },
+      {
+        nameKo: "호이안 구시가",
+        name: "Hoi An Ancient Town",
+        days: ["11"],
+        area: "근교",
+        book: true,
+        bookLabel: "구시가 입장권",
+        from: "호텔에서 30–45분. 오행산은 전날",
+        query: "Hoi An Ancient Town",
+        pin: "호이안",
+        off: "s",
+        why: "유네스코 옛 항구 마을. 노란 집, 등불, 강. 오후부터 밤이 본 시간이다.",
+        tip: "입장권은 여러 명소를 묶는다. 만월 등불은 2027-03-21이라 이번 주는 아니다. 강 배와 골목만으로도 된다."
+      },
+      {
+        nameKo: "일본교",
+        name: "Chua Cau / Japanese Covered Bridge",
+        days: ["11"],
+        area: "근교",
+        book: false,
+        bookLabel: "구시가 안에서",
+        from: "호이안 구시가 서쪽",
+        query: "Japanese Covered Bridge Hoi An",
+        pin: "일본교",
+        off: "s",
+        why: "17세기 일본 상인이 지은 지붕 다리. 호이안 사진의 기본이다.",
+        tip: "구시가 입장권에 포함되는 경우가 많다. 해 질 때와 등불 뒤 둘 다 보면 좋다."
+      },
+      {
+        nameKo: "선트라 반도",
+        name: "Son Tra Peninsula",
+        days: ["12"],
+        area: "선트라",
+        book: false,
+        bookLabel: "드라이브",
+        from: "호텔에서 20–30분",
+        query: "Son Tra Peninsula Da Nang",
+        pin: "선트라",
+        x: 524.2, y: 264.4,
+        why: "시내 북동쪽 숲 반도. 전망, 원숭이, 한적한 해안도로. 다낭이 산과 바다를 같이 가진 이유다.",
+        tip: "구불구불하니 Grab 차. 원숭이에게 먹이를 주지 않는다."
+      },
+      {
+        nameKo: "링우사",
+        name: "Linh Ung Pagoda",
+        days: ["12"],
+        area: "선트라",
+        book: false,
+        bookLabel: "사원",
+        from: "선트라 중턱, 호텔에서 25분",
+        query: "Linh Ung Pagoda Son Tra",
+        pin: "링우사",
+        x: 550, y: 240,
+        why: "흰 관음상이 바다를 본다. 선트라의 중심 사원. 전망이 본 목적이다.",
+        tip: "노출 있는 옷은 겉옷을 걸친다. 12일 낮."
+      },
+      {
+        nameKo: "논느억 해변",
+        name: "Non Nuoc Beach",
+        days: ["10"],
+        area: "응우한선",
+        book: false,
+        bookLabel: "해변",
+        from: "오행산 아래. 호텔에서 남쪽",
+        query: "Non Nuoc Beach Da Nang",
+        pin: "논느억",
+        x: 470, y: 530,
+        why: "미케보다 리조트·한적함. 오행산과 붙어 있다. 10일 오행산 직후가 아니면 패스.",
+        tip: "오행산을 봤으면 호텔 수영장으로 바로 돌아와도 된다."
+      }
+    ];
+
+
+    const mapView = { k: 1, x: 0, y: 0 };
+
+    function applyMapView() {
+      const stage = document.getElementById("map-stage");
+      if (!stage) return;
+      stage.setAttribute("transform", "translate(" + mapView.x + "," + mapView.y + ") scale(" + mapView.k + ")");
+    }
+
+    function zoomAt(mx, my, factor) {
+      const nk = Math.min(5.5, Math.max(1, mapView.k * factor));
+      const f = nk / mapView.k;
+      mapView.k = nk;
+      mapView.x = mx - (mx - mapView.x) * f;
+      mapView.y = my - (my - mapView.y) * f;
+      if (nk === 1) {
+        mapView.x = 0;
+        mapView.y = 0;
+      }
+      applyMapView();
+    }
+
+    function ensureMap() {
+      const svg = document.getElementById("area-map");
+      if (svg.querySelector("#map-stage")) return;
+      const W = MAP_GEO.w;
+      const H = MAP_GEO.h;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      let html = '<rect class="map-sea" width="' + W + '" height="' + H + '"></rect>';
+      html += '<g id="map-stage">';
+      html += '<g class="map-ctx">';
+      (MAP_GEO.context || []).forEach((d) => {
+        html += '<path d="' + d + '"></path>';
+      });
+      html += "</g>";
+      Object.keys(MAP_GEO.areas).forEach((id) => {
+        const a = MAP_GEO.areas[id];
+        html += '<g class="map-area">';
+        html += '<path d="' + a.d + '"></path>';
+        html += "</g>";
+      });
+      html += '<g id="map-sights"></g>';
+      html += "</g>";
+      svg.innerHTML = html;
+    }
+
+    function layoutPins(cityRows) {
+      const placed = [];
+      cityRows.forEach((p, i) => {
+        let x = p.x;
+        let y = p.y;
+        for (let n = 0; n < 10; n++) {
+          const hit = placed.some((q) => Math.hypot(q.x - x, q.y - y) < 18);
+          if (!hit) break;
+          x += 10;
+          y -= 10;
+        }
+        placed.push({ i: p._i, pin: p.pin, x: x, y: y });
+      });
+      return placed;
+    }
+
+    function focusPlace(i) {
+      const el = document.getElementById("place-" + i);
+      if (!el) return;
+      document.querySelectorAll(".place.on").forEach((n) => n.classList.remove("on"));
+      el.classList.add("on");
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function drawMap(rows) {
+      ensureMap();
+      const city = [];
+      const off = [];
+      rows.forEach((p, i) => {
+        const row = Object.assign({ _i: i }, p);
+        if (p.off) off.push(row);
+        else city.push(row);
+      });
+      const pins = layoutPins(city);
+      const g = document.getElementById("map-sights");
+      g.innerHTML = pins.map((p) => {
+        const tx = p.x + 10;
+        const ty = p.y + 4;
+        return '<g class="map-sight" data-i="' + p.i + '">' +
+          '<circle class="map-sight-dot" cx="' + p.x + '" cy="' + p.y + '" r="8"></circle>' +
+          '<text class="map-sight-num" x="' + p.x + '" y="' + (p.y + 3.5) + '" text-anchor="middle">' + (p.i + 1) + "</text>" +
+          '<text class="map-sight-name" x="' + tx + '" y="' + ty + '">' + esc(p.pin) + "</text>" +
+          "</g>";
+      }).join("");
+      const box = document.getElementById("offRow");
+      if (!off.length) {
+        box.hidden = true;
+        box.innerHTML = "";
+      } else {
+        box.hidden = false;
+        const dir = { w: "시 밖 · 서쪽 약 35km", s: "시 밖 · 남쪽 약 30km" };
+        box.innerHTML = off.map((p) =>
+          '<button class="off-item" type="button" data-i="' + p._i + '">' +
+            "<strong>" + (p._i + 1) + ". " + esc(p.pin) + "</strong>" +
+            "<span>" + (dir[p.off] || "시 밖") + " · " + esc(p.nameKo) + "</span>" +
+          "</button>"
+        ).join("");
+      }
+    }
+
+    function setupMapInteraction() {
+      const svg = document.getElementById("area-map");
+      const surface = svg.closest(".map-box") || svg;
+      let drag = null;
+      let pinch = null;
+
+      function svgFromClient(cx, cy) {
+        const rect = svg.getBoundingClientRect();
+        return {
+          x: (cx - rect.left) * (MAP_GEO.w / rect.width),
+          y: (cy - rect.top) * (MAP_GEO.h / rect.height),
+          sx: MAP_GEO.w / rect.width
+        };
+      }
+
+      function beginPinchFromTouches(touches) {
+        const a = touches[0];
+        const b = touches[1];
+        const cx = (a.clientX + b.clientX) / 2;
+        const cy = (a.clientY + b.clientY) / 2;
+        const p = svgFromClient(cx, cy);
+        pinch = {
+          dist: Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)),
+          k: mapView.k,
+          vx: mapView.x,
+          vy: mapView.y,
+          mx: p.x,
+          my: p.y,
+          cx: cx,
+          cy: cy
+        };
+        drag = null;
+        svg.classList.remove("is-panning");
+      }
+
+      function applyPinchFromTouches(touches) {
+        if (!pinch || touches.length < 2) return;
+        const a = touches[0];
+        const b = touches[1];
+        const dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+        const cx = (a.clientX + b.clientX) / 2;
+        const cy = (a.clientY + b.clientY) / 2;
+        const p = svgFromClient(cx, cy);
+        const nk = Math.min(5.5, Math.max(1, pinch.k * (dist / pinch.dist)));
+        const f = nk / pinch.k;
+        mapView.k = nk;
+        mapView.x = pinch.mx - (pinch.mx - pinch.vx) * f + (cx - pinch.cx) * p.sx;
+        mapView.y = pinch.my - (pinch.my - pinch.vy) * f + (cy - pinch.cy) * p.sx;
+        applyMapView();
+      }
+
+      function hitSight(cx, cy) {
+        const node = document.elementFromPoint(cx, cy);
+        const el = node && node.closest ? node.closest("#map-sights [data-i]") : null;
+        return el ? el.getAttribute("data-i") : null;
+      }
+
+      function onToolbar(el) {
+        return el && el.closest && el.closest(".map-toolbar");
+      }
+
+      document.getElementById("mapZoomIn").addEventListener("click", () => {
+        zoomAt(MAP_GEO.w / 2, MAP_GEO.h / 2, 1.25);
+      });
+      document.getElementById("mapZoomOut").addEventListener("click", () => {
+        zoomAt(MAP_GEO.w / 2, MAP_GEO.h / 2, 0.8);
+      });
+      document.getElementById("mapZoomReset").addEventListener("click", () => {
+        mapView.k = 1;
+        mapView.x = 0;
+        mapView.y = 0;
+        applyMapView();
+      });
+
+      svg.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const rect = svg.getBoundingClientRect();
+        const mx = (e.clientX - rect.left) * (MAP_GEO.w / rect.width);
+        const my = (e.clientY - rect.top) * (MAP_GEO.h / rect.height);
+        zoomAt(mx, my, e.deltaY < 0 ? 1.18 : 1 / 1.18);
+      }, { passive: false });
+
+      svg.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        drag = {
+          x: e.clientX,
+          y: e.clientY,
+          vx: mapView.x,
+          vy: mapView.y,
+          moved: false,
+          hit: hitSight(e.clientX, e.clientY)
+        };
+        svg.classList.add("is-panning");
+        svg.setPointerCapture(e.pointerId);
+      });
+      svg.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse" || !drag) return;
+        const dx = e.clientX - drag.x;
+        const dy = e.clientY - drag.y;
+        if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+        drag.moved = true;
+        const p = svgFromClient(e.clientX, e.clientY);
+        mapView.x = drag.vx + dx * p.sx;
+        mapView.y = drag.vy + dy * p.sx;
+        applyMapView();
+      });
+      svg.addEventListener("pointerup", (e) => {
+        if (e.pointerType !== "mouse" || !drag) return;
+        const moved = drag.moved;
+        const hit = drag.hit;
+        drag = null;
+        svg.classList.remove("is-panning");
+        if (moved || hit == null) return;
+        focusPlace(Number(hit));
+      });
+      svg.addEventListener("pointercancel", (e) => {
+        if (e.pointerType !== "mouse") return;
+        drag = null;
+        svg.classList.remove("is-panning");
+      });
+
+      surface.addEventListener("touchstart", (e) => {
+        if (onToolbar(e.target)) return;
+        if (e.touches.length >= 2) {
+          e.preventDefault();
+          beginPinchFromTouches(e.touches);
+          return;
+        }
+        if (pinch) return;
+        e.preventDefault();
+        const t = e.touches[0];
+        drag = {
+          x: t.clientX,
+          y: t.clientY,
+          vx: mapView.x,
+          vy: mapView.y,
+          moved: false,
+          hit: hitSight(t.clientX, t.clientY)
+        };
+        svg.classList.add("is-panning");
+      }, { passive: false });
+
+      surface.addEventListener("touchmove", (e) => {
+        if (onToolbar(e.target) && e.touches.length < 2) return;
+        e.preventDefault();
+        if (e.touches.length >= 2) {
+          if (!pinch) beginPinchFromTouches(e.touches);
+          applyPinchFromTouches(e.touches);
+          return;
+        }
+        if (pinch || !drag) return;
+        const t = e.touches[0];
+        const dx = t.clientX - drag.x;
+        const dy = t.clientY - drag.y;
+        if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+        drag.moved = true;
+        const p = svgFromClient(t.clientX, t.clientY);
+        mapView.x = drag.vx + dx * p.sx;
+        mapView.y = drag.vy + dy * p.sx;
+        applyMapView();
+      }, { passive: false });
+
+      surface.addEventListener("touchend", (e) => {
+        if (e.touches.length >= 2) return;
+        if (pinch) {
+          pinch = null;
+          drag = null;
+          svg.classList.remove("is-panning");
+          return;
+        }
+        if (!drag) return;
+        const moved = drag.moved;
+        const hit = drag.hit;
+        drag = null;
+        svg.classList.remove("is-panning");
+        if (e.touches.length > 0) return;
+        if (moved || hit == null) return;
+        focusPlace(Number(hit));
+      }, { passive: false });
+
+      surface.addEventListener("touchcancel", () => {
+        pinch = null;
+        drag = null;
+        svg.classList.remove("is-panning");
+      });
+
+      document.getElementById("offRow").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-i]");
+        if (!btn) return;
+        focusPlace(Number(btn.getAttribute("data-i")));
+      });
+    }
+    const els = {
+      chips: document.getElementById("chips"),
+      q: document.getElementById("q"),
+      list: document.getElementById("list"),
+      kpiCount: document.getElementById("kpiCount"),
+      kpiBook: document.getElementById("kpiBook")
+    };
+
+    let day = "전체";
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function mapsUrl(p) {
+      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.query);
+    }
+
+    function dayLabel(days) {
+      return days.filter((d) => d !== "8").map((d) => d + "일").join(" · ") || "입국";
+    }
+
+    function compute(q, dayId) {
+      const nq = q.trim().toLowerCase();
+      const rows = PLACES.filter((p) => {
+        if (dayId !== "전체" && p.days.indexOf(dayId) < 0) return false;
+        if (!nq) return true;
+        const blob = (p.nameKo + " " + p.name + " " + p.area + " " + p.why + " " + p.tip).toLowerCase();
+        return blob.indexOf(nq) >= 0;
+      });
+      return {
+        rows,
+        total: rows.length,
+        book: rows.filter((p) => p.book).length
+      };
+    }
+
+    function writeList(rows) {
+      if (!rows.length) {
+        els.list.innerHTML = '<div class="empty">해당하는 장소가 없습니다.</div>';
+        return;
+      }
+      els.list.innerHTML = rows.map((p, i) => `
+        <article class="card place" id="place-${i}">
+          <div class="place-top">
+            <div>
+              <div class="name">${i + 1}. ${esc(p.nameKo)}</div>
+              <div class="local">${esc(p.name)} · ${esc(p.area)}</div>
+            </div>
+            <span class="daytag">${esc(dayLabel(p.days))}</span>
+          </div>
+          <p class="why">${esc(p.why)}</p>
+          <p class="tip">${esc(p.tip)}</p>
+          <div class="meta">${esc(p.bookLabel)} · ${esc(p.from)}</div>
+          <a class="maps" href="${esc(mapsUrl(p))}" target="_blank" rel="noopener">지도</a>
+        </article>
+      `).join("");
+    }
+
+    function render() {
+      const m = compute(els.q.value, day);
+      els.kpiCount.textContent = m.total.toLocaleString("ko-KR") + "곳";
+      els.kpiBook.textContent = m.book.toLocaleString("ko-KR") + "곳";
+      writeList(m.rows);
+      drawMap(m.rows);
+    }
+
+    els.chips.innerHTML = DAYS.map((d) =>
+      '<button class="chip' + (d.id === "전체" ? " on" : "") + '" type="button" data-day="' + d.id + '">' + d.label + "</button>"
+    ).join("");
+
+    els.chips.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-day]");
+      if (!btn) return;
+      day = btn.getAttribute("data-day");
+      document.querySelectorAll(".chip").forEach((c) => {
+        c.classList.toggle("on", c.getAttribute("data-day") === day);
+      });
+      render();
+    });
+    els.q.addEventListener("input", render);
+    setupMapInteraction();
+    render();
+
+    (function () {
+      const btn = document.getElementById("toTop");
+      if (!btn) return;
+      function scroller() {
+        return document.scrollingElement || document.documentElement;
+      }
+      function y() {
+        return scroller().scrollTop || window.pageYOffset || 0;
+      }
+      function sync() {
+        btn.hidden = y() < 320;
+      }
+      ["scroll", "touchmove", "wheel"].forEach((ev) => {
+        window.addEventListener(ev, sync, { passive: true, capture: true });
+        document.addEventListener(ev, sync, { passive: true, capture: true });
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("scroll", sync, { passive: true });
+      }
+      btn.addEventListener("click", () => {
+        const el = scroller();
+        if (el.scrollTo) el.scrollTo({ top: 0, behavior: "smooth" });
+        else el.scrollTop = 0;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

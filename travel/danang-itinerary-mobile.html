@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f5f7" />
+  <title>다낭 여행 초안</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --ink: #1a1d21;
+      --muted: #5c6570;
+      --line: #e4e7eb;
+      --accent: #0b5fff;
+      --accent-soft: #e8f0ff;
+      --gain: #0a7a3e;
+      --warn: #9a3412;
+      --warn-soft: #fff1e8;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      margin-bottom: 10px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.03em; }
+    h2 { font-size: 16px; margin: 0 0 10px; letter-spacing: -0.02em; }
+    h3 { font-size: 14px; margin: 14px 0 6px; }
+    .sub { color: var(--muted); margin: 0 0 16px; font-size: 13px; }
+    .panel, .card, .note-card, .day {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .panel, .note-card { padding: 14px; margin-bottom: 12px; }
+    .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .kpi { padding: 12px 14px; }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-value { font-size: 16px; font-weight: 700; margin-top: 2px; letter-spacing: -0.03em; }
+    .toc {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+    .toc a {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      min-height: 40px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-left: 6px;
+      vertical-align: 1px;
+    }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); }
+    .badge.fix { background: #e8f6ee; color: var(--gain); }
+    p { margin: 0 0 8px; font-size: 14px; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { margin: 0; padding-left: 18px; font-size: 14px; }
+    li { margin-bottom: 6px; }
+    li:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+    a { color: var(--accent); }
+    .week {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .week th, .week td {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .week th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .week tr:last-child td { border-bottom: 0; }
+    .day { padding: 14px; margin-bottom: 12px; }
+    .day-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 8px; }
+    .day-date { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+    .day-theme { color: var(--muted); font-size: 13px; text-align: right; }
+    .slot { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .slot-label { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .links { display: flex; flex-direction: column; gap: 8px; }
+    .links a {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      padding: 14px;
+    }
+    .links a .name { font-weight: 700; font-size: 15px; color: var(--accent); }
+    .links a .meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .note { margin-top: 16px; padding: 14px; font-size: 12px; color: var(--muted); }
+    .note p { margin: 0 0 8px; font-size: 12px; }
+    .note p:last-child { margin: 0; }
+    .to-top {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 40;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .to-top[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="travel.html">← travel</a>
+    <h1>다낭 여행 초안</h1>
+    <p class="sub">2027-03-08 22:00 입국 ~ 03-13 23:00 출국 · 멜리아 빈펄 다낭 리버프런트(341 Tran Hung Dao). 바나힐 없음.</p>
+
+    <div class="kpis">
+      <div class="card kpi"><div class="kpi-label">기간</div><div class="kpi-value">5박 6일</div></div>
+      <div class="card kpi"><div class="kpi-label">숙소</div><div class="kpi-value">한강 동편</div></div>
+      <div class="card kpi"><div class="kpi-label">고정</div><div class="kpi-value">11일 호이안</div></div>
+      <div class="card kpi"><div class="kpi-label">출국</div><div class="kpi-value">13일 23시</div></div>
+    </div>
+
+    <nav class="toc" aria-label="바로가기">
+      <a href="#week">한눈에</a>
+      <a href="#arrive">입국</a>
+      <a href="#transit">교통</a>
+      <a href="#days">일정</a>
+      <a href="#caution">주의</a>
+    </nav>
+
+    <section class="panel" id="week">
+      <h2>한눈에</h2>
+      <table class="week">
+        <thead>
+          <tr><th>날짜</th><th>요일</th><th>초안</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8</td><td>월</td><td>22시 입국 · 호텔 · 야식만</td></tr>
+          <tr><td>9</td><td>화</td><td>수영장 · 한강·용다리 · 미케 걷기</td></tr>
+          <tr><td>10</td><td>수</td><td>오행산 오전 · 오후 수영장</td></tr>
+          <tr><td>11</td><td>목</td><td>오전 수영장 · 오후 호이안</td></tr>
+          <tr><td>12</td><td>금</td><td>선트라·링우사 · 오후 수영장</td></tr>
+          <tr><td>13</td><td>토</td><td>호텔에서 쉼 · 20시 공항 · 23시 출국</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:10px;">호텔은 바다가 아니라 한강 동편이다. 방은 14일까지라 13일은 공항 전까지 객실·수영장. 호이안은 11일 오후. 오행산은 10일, 점심은 13–14시.</p>
+    </section>
+
+    <section class="note-card" id="arrive">
+      <h2>입국 때 준비</h2>
+      <h3>서류·출입국</h3>
+      <ul>
+        <li>한국 여권으로 <strong>비자 없이 45일</strong>. 이 정책은 2028-03-14까지. 입국일부터 센다.</li>
+        <li>여권 유효기간은 <strong>6개월 이상</strong> 남아 있어야 한다. 긴급여권은 무비자 입국이 안 된다.</li>
+        <li>출입국 카드·이비자는 이 일정에는 필요 없다. 가짜 비자 사이트는 쓰지 말 것.</li>
+        <li>왕복 항공·숙소는 오프라인으로 저장. 여행자보험.</li>
+      </ul>
+      <h3>짐·기기 · 콘센트</h3>
+      <ul>
+        <li>베트남은 <strong>납작 핀(A형)</strong>과 둥근 핀(C형)이 섞여 있다. 한국 충전기가 안 들어가는 방이 많다. <strong>A/C 어댑터를 가져간다.</strong> 전압은 220V라 변압기는 필요 없다.</li>
+        <li>카드 칩+PIN. 출국 전 해외결제·ATM 한도, 은행 앱 알림.</li>
+        <li>시장·길거리 음식은 동(VND) 현금. ATM은 공항·시내에 있다. 환전은 시내가 공항보다 낫다.</li>
+        <li><strong>eSIM 또는 로밍을 타기 전에 켠다.</strong> 22시 입국이면 공항에서 Grab이 바로 되어야 한다.</li>
+        <li>숙소 주소를 기사에게 보여 준다. <strong>Meliá Vinpearl Danang Riverfront, 341 Trần Hưng Đạo, An Hải Bắc, Sơn Trà</strong>.</li>
+        <li>3월은 건기. 낮 25–30°C. 수영복, 자외선, 얇은 겉옷, 편한 신발. 호텔이 강변이라 바람은 있다.</li>
+      </ul>
+      <h3>공항에서 숙소</h3>
+      <ul>
+        <li>DAD에서 호텔까지 약 5km, 10–20분.</li>
+        <li>22시면 <strong>Grab</strong>(또는 Xanh SM). 대략 8–15만동. 목적지는 위 영문 주소. 핀이 타워 여러 동으로 찍히면 로비(Melia)를 고른다.</li>
+        <li>호텔 픽업은 편하지만 Grab보다 비싸다. 데이터가 없으면 공식 택시 <strong>Mai Linh</strong>·<strong>Vinasun</strong>. 터미널 안 호객은 타지 않는다.</li>
+        <li>체크인은 보통 14시. 22시 도착이면 줄만 없으면 바로 들어간다.</li>
+      </ul>
+    </section>
+
+    <section class="note-card" id="transit">
+      <h2>교통</h2>
+      <h3>시내</h3>
+      <ul>
+        <li>호텔이 한강 동편이라 용다리·강변은 걷는다. 미케는 동쪽으로 15–20분, 한시장은 다리를 건너 10–15분.</li>
+        <li>기본은 <strong>Grab 자동차</strong>. 트란흥다오는 차가 빠르니 밤·짐은 걷지 말고 탄다.</li>
+        <li>호텔 데스크 차량은 Grab보다 비싸다. 호출 핀은 로비.</li>
+        <li>GrabBike는 헬멧 있을 때만. 오토바이 렌트는 이 일정에서 빼도 된다.</li>
+      </ul>
+      <h3>당일 이동</h3>
+      <ul>
+        <li>오행산(10일): 남쪽 15–25분. 왕복 Grab.</li>
+        <li>호이안(11일): 약 30–45분, 편도 28–38만동대. 오후 나가서 밤 21–22시 복귀. 기사 대기를 쓰면 편하다.</li>
+        <li>선트라·링우사(12일): 호텔에서 20–30분. 구불구불하니 차.</li>
+      </ul>
+      <h3>출국</h3>
+      <ul>
+        <li>23시 비행이면 공항 <strong>20시 전후</strong>. 호텔에서 15분이니 19:30 출발이면 된다. 국제선은 3시간이 안전.</li>
+        <li>용다리 불쇼(토·일 21시)는 출국과 겹친다. 이번엔 낮에 다리만 본다.</li>
+      </ul>
+    </section>
+
+    <section id="days">
+      <h2>날짜별 초안</h2>
+      <p class="muted" style="margin-bottom:12px;">첫날은 도착만, 13일은 호텔에서 쉬다 공항. 가운데 나흘에 시내·오행산·호이안·선트라와 수영장을 나눴다. 점심은 13–14시. 현지 11시 끼니는 맞추지 않는다.</p>
+
+      <article class="day" id="d08">
+        <div class="day-head">
+          <div class="day-date">8일 월 <span class="badge">입국</span></div>
+          <div class="day-theme">도착 · 정착</div>
+        </div>
+        <div class="slot">
+          <div class="slot-label">22시 이후</div>
+          <p>공항 → Grab → 멜리아 빈펄 리버프런트. 편의점 물만 사고 잔다.</p>
+        </div>
+        <div class="slot">
+          <div class="slot-label">식사</div>
+          <p>기내식 이후라 본 식사는 패스. 로비·미니바·편의점 야식. 근처 식당은 이 시간이면 거의 닫는다.</p>
+        </div>
+      </article>
+
+      <article class="day" id="d09">
+        <div class="day-head">
+          <div class="day-date">9일 화</div>
+          <div class="day-theme">수영장 · 강변</div>
+        </div>
+        <div class="slot">
+          <div class="slot-label">오전</div>
+          <p>늦게 일어난다. 수영장. 입국 피로를 여기서 푼다. 미케는 동쪽으로 15–20분이라, 바다가 고프면 걷기만.</p>
+        </div>
+        <div class="slot">
+          <div class="slot-label">오후</div>
+          <p>점심 후에 한강 동편에서 용다리까지 걸어 15–20분. 다리 건너 한시장, 핑크 성당 겉. 불쇼는 평일이라 없다. 다리만 본다.</p>
+        </div>
+        <div class="slot">
+          <div class="slot-label">식사</div>
+          <p>점심 13–14시: 호텔에서 몇 블록 <strong>미꽝 꼬사우</strong>(397 Trần Hưng Đạo) 또는 <strong>벱꿕</strong>(월남쌈). 저녁: 같은 길 <strong>팻피시</strong>(439 Trần Hưng Đạo) 또는 안하이 <strong>목꽌</strong> 해산물. 피자 4P's는 강 건너.</p>
+        </div>
+      </article>
+
+      <article class="day" id="d10">
+        <div class="day-head">
+          <div class="day-date">10일 수</div>
+          <div class="day-theme">오행산 · 수영장</div>
+        </div>
+        <div class="slot">
+          <div class="slot-label">오전</div>
+          <p>오행산(대리석 산). 9:30쯤 출발, 정오 전후 끝. 동굴·전망, 계단. 편한 신발. 대리석 가게 호객은 지나간다.</p>
+        </div>
+        <div class="slot">
+          <div class="slot-label">오후</div>
+          <p>호텔로 돌아와 점심 후 수영장. 바나힐 대신 쉬는 날이다.</p>
+        </div>
+        <div class="slot">
+          <div class="slot-label">식사</div>
+          <p>점심 13–14시: 산 아래 관광 식당은 비싸고 이르다. 호텔로 돌아와 <strong>나벱수아</strong> 또는 호텔 근처. 저녁: 해변도로 <strong>베니 2</strong> 해산물, 또는 9일에 못 간 목꽌.</p>
+        </div>
+      </article>
+
+      <article class="day" id="d11">
+        <div class="day-head">
+          <div class="day-date">11일 목 <span class="badge fix">호이안</span></div>
+          <div class="day-theme">수영장 후 호이안</div>
+        </div>
+        <div class="slot">
+          <div class="slot-label">오전</div>
+          <p>수영장. 12:30–13시쯤 출발.</p>
+        </div>
+        <div class="slot">
+          <div class="slot-label">오후–밤</div>
+          <p>호이안 구시가, 일본교, 강변. 해 진 뒤 등불. 만월 등불 축제는 3월 21일이라 이번 주는 아니다. 배는 매일 뜬다. 21–22시에 다낭으로.</p>
+        </div>
+        <div class="slot">
+          <div class="slot-label">식사</div>
+          <p>점심 13:30–14시: 호이안 도착 후 <strong>까오러우</strong>, 흰장미만두(반바오왁). 구시가 안은 가격을 먼저 본다. 저녁: 구시가 해산물 또는 미꽝. 맞춤옷 호객은 거절. 호텔 복귀 후 야식은 필요 없다.</p>
+        </div>
+      </article>
+
+      <article class="day" id="d12">
+        <div class="day-head">
+          <div class="day-date">12일 금</div>
+          <div class="day-theme">선트라 · 수영장</div>
+        </div>
+        <div class="slot">
+          <div class="slot-label">낮</div>
+          <p>선트라 반도, 링우사(관음상). 서두르지 않는다. 원숭이에게 먹이를 주지 않는다. 점심 후 오후는 수영장.</p>
+        </div>
+        <div class="slot">
+          <div class="slot-label">식사</div>
+          <p>점심 13–14시: 내려와서 하봉 쪽 <strong>나벱수아</strong> 또는 미꽝 재방문. 저녁: 호텔 강뷰 레스토랑(비싸면 팻피시). 내일 출국이니 과음은 패스.</p>
+        </div>
+      </article>
+
+      <article class="day" id="d13">
+        <div class="day-head">
+          <div class="day-date">13일 토 <span class="badge">출국</span></div>
+          <div class="day-theme">호텔에서 쉼 · 공항</div>
+        </div>
+        <div class="slot">
+          <div class="slot-label">오전–오후</div>
+          <p>방은 14일까지다. 객실·수영장에서 쉬다 간다. 짐은 방에 두고, 기념품은 전날까지.</p>
+        </div>
+        <div class="slot">
+          <div class="slot-label">식사</div>
+          <p>점심 13–14시: 호텔 근처 미꽝·반미, 또는 호텔. 17–18시: 가벼운 한 끼. 공항 보안 뒤에 간식. 과식·해산물은 비행 전에 줄인다.</p>
+        </div>
+        <div class="slot">
+          <div class="slot-label">저녁</div>
+          <p>19:30 호텔 출발, 20시 공항, 23시 비행. T1/T2 확인.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="note-card" id="caution">
+      <h2>그 외 주의</h2>
+      <p class="muted" style="margin-bottom:10px;">있다. 바르셀로나보다 짧지만, 이 숙소·일정에서 걸리는 것만 적었다.</p>
+      <h3>이 호텔</h3>
+      <ul>
+        <li>강변이지 바다가 아니다. 미케는 동쪽으로 걸어 15–20분, 큰 도로를 건넌다.</li>
+        <li>같은 번지에 타워가 여러 동이다. Grab 핀은 <strong>Melia 로비</strong>. 콘도·다른 빈펄 동으로 내리면 다시 걷는다.</li>
+        <li>호텔 호출 차량은 Grab보다 비싸다. 로비 픽업은 편할 때만.</li>
+        <li>방은 14일까지. 13일은 12시 체크아웃이 없다. 객실·수영장 쓰고 19:30에 공항으로.</li>
+        <li>트란흥다오는 빠르다. 밤·짐은 건너지 말고 Grab.</li>
+      </ul>
+      <h3>수영장</h3>
+      <ul>
+        <li>3월 한낮 자외선이 세다. 그늘·모자·자외선 차단. 음주 수영은 패스.</li>
+        <li>타월 카드·팔찌를 방에 두고 나오면 다시 올라간다.</li>
+      </ul>
+      <h3>길·사기</h3>
+      <ul>
+        <li>오토바이가 인도에도 올라온다. 길을 건널 때 양쪽을 본다. 손을 들면 서 주는 경우가 많다.</li>
+        <li>공항·오행산·호이안 호객. 가격을 먼저 말하고, 아니면 지나간다. 호이안 맞춤옷은 하루 만에 맞추라고 붙는다. 거절하면 된다.</li>
+        <li>Grab 아니면 미터기 택시만. 합의 요금은 비싸다. GrabBike는 헬멧이 있을 때만.</li>
+      </ul>
+      <h3>식사·물·돈</h3>
+      <ul>
+        <li>5성급이어도 수돗물은 마시지 않는다. 양치도 생수. 얼음은 관광 식당이면 정수인 경우가 많다.</li>
+        <li>첫날 자극적 해산물은 줄인다. 배탈 나면 나흘이 날아간다.</li>
+        <li>현지 점심은 11–13시가 흔하다. 이 일정은 13–14시에 먹는다. 11시 끼니는 맞추지 않는다. 저녁은 18–20시.</li>
+        <li>시장·길거리는 동 현금. 호텔·팻피시는 카드가 되는 집이 많다. 한국 카드 해외 수수료를 출국 전에 본다. 팁은 의무가 아니다. 카드 전표 빈칸을 확인하고 사인한다.</li>
+      </ul>
+      <h3>안전·생활</h3>
+      <ul>
+        <li>응급 115. 한국 대사관(하노이)·다낭 영사 창구 번호를 저장.</li>
+        <li>강변·저녁에 모기. 뎅기 모기는 낮에도 있다. 기피제를 가방에 둔다.</li>
+        <li>선트라 원숭이에게 먹이·가방을 내밀지 않는다.</li>
+        <li>해변을 가면 물살·깃발을 본다. 귀중품은 모래 위에 두지 않는다.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>같이 보는 페이지</h2>
+      <div class="links">
+        <a class="card" href="danang-sights-mobile.html">
+          <div class="name">관광지 소개</div>
+          <div class="meta">일정에 넣은 장소 · 날짜 필터</div>
+        </a>
+        <a class="card" href="danang-restaurants-mobile.html">
+          <div class="name">시내 고평점 식당</div>
+          <div class="meta">평점 4.5+ · 구 필터</div>
+        </a>
+        <a class="card" href="danang-michelin-mobile.html">
+          <div class="name">미쉐린 식당</div>
+          <div class="meta">가이드 베트남 2026 다낭</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="note">
+      <p>가정: 멜리아 빈펄 다낭 리버프런트, 341 Trần Hưng Đạo. 조식 포함. 방은 14일까지. 바나힐 없음. 8일 22시 입국, 13일 23시 출국. 호이안은 11일 오후. 요금은 2026년 공개가 기준 대략치.</p>
+      <p>비움: 항공편 번호. 알려주면 맞춘다.</p>
+    </section>
+  </div>
+
+  <button type="button" class="to-top" id="toTop" hidden aria-label="맨 위로">↑</button>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("toTop");
+      if (!btn) return;
+      function scroller() {
+        return document.scrollingElement || document.documentElement;
+      }
+      function y() {
+        return scroller().scrollTop || window.pageYOffset || 0;
+      }
+      function sync() {
+        btn.hidden = y() < 320;
+      }
+      ["scroll", "touchmove", "wheel"].forEach((ev) => {
+        window.addEventListener(ev, sync, { passive: true, capture: true });
+        document.addEventListener(ev, sync, { passive: true, capture: true });
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("scroll", sync, { passive: true });
+      }
+      btn.addEventListener("click", () => {
+        const el = scroller();
+        if (el.scrollTo) el.scrollTo({ top: 0, behavior: "smooth" });
+        else el.scrollTop = 0;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>
