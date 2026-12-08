@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>다낭 미쉐린 식당 (2026)</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --ink: #1a1d21;
+      --muted: #5c6570;
+      --line: #e4e7eb;
+      --accent: #0b5fff;
+      --accent-soft: #e8f0ff;
+      --gain: #0a7a3e;
+      --gain-soft: #e7f6ee;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 16px 14px 48px; }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      margin-bottom: 10px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.03em; }
+    .sub { color: var(--muted); margin: 0 0 14px; font-size: 13px; }
+    .panel, .card, .table-card, .chart-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .panel { padding: 14px; margin-bottom: 12px; }
+    details.panel { padding: 0; }
+    details.panel > summary {
+      list-style: none;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    details.panel > summary::-webkit-details-marker { display: none; }
+    details.panel > summary::after {
+      content: "열기";
+      float: right;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    details.panel[open] > summary::after { content: "접기"; }
+    .filter-body { padding: 0 14px 14px; }
+    .controls, .price-controls, .kpis, .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .price-controls {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    select, input[type="search"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 16px;
+      background: #fff;
+      color: var(--ink);
+      min-height: 44px;
+    }
+    .stars { display: flex; gap: 8px; }
+    .stars label {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 0;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 16px;
+      color: var(--ink);
+      background: #fff;
+    }
+    .rate-row { display: flex; align-items: center; gap: 10px; }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 44px;
+    }
+    .rate-value {
+      min-width: 76px;
+      text-align: right;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .kpis { margin-bottom: 12px; }
+    .card { padding: 12px 14px; }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-value { font-size: 20px; font-weight: 700; margin-top: 2px; letter-spacing: -0.03em; }
+    .kpi-sub { margin-top: 4px; font-size: 12px; color: var(--muted); }
+    .chart-card { padding: 14px 12px 8px; margin-bottom: 12px; }
+    .chart-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .chart-hint { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+    svg { width: 100%; height: auto; display: block; }
+    .tick { font-size: 12px; fill: var(--muted); }
+    .axis { stroke: var(--line); stroke-width: 1; }
+    #area-map .map-label { font-size: 24px; font-weight: 700; fill: var(--ink); }
+    #area-map .map-count { font-size: 18px; fill: var(--muted); }
+    #area-map .map-hit { cursor: pointer; }
+    #area-map .map-label, #area-map .map-count { pointer-events: none; }
+
+    .map-box { position: relative; max-width: 760px; touch-action: none; }
+    .map-toolbar {
+      touch-action: manipulation;
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .map-toolbar button {
+      min-width: 36px;
+      min-height: 36px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 0 8px;
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      list-style: none;
+      margin: 8px 0 4px;
+      padding: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .map-legend i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: -1px;
+    }
+    #area-map { cursor: grab; touch-action: none; max-width: 760px; }
+    #area-map.is-panning { cursor: grabbing; }
+    #area-map .map-sea { fill: #d7e8f6; }
+    #area-map .map-ctx path { fill: #e8ebef; stroke: #c5cbd3; stroke-width: 0.6; pointer-events: none; }
+    #area-map .map-pin { pointer-events: none; }
+    #area-map .map-pin-dot { fill: #1a1d21; stroke: #fff; stroke-width: 1; }
+    #area-map .map-pin-name { font-size: 10px; fill: #1a1d21; font-weight: 600; }
+
+    #area-map .map-toolbar button, .map-toolbar button { min-width: 44px; min-height: 44px; }
+    #area-map .map-label { font-size: 15px; }
+    #area-map .map-count { font-size: 12px; }
+    .cards { margin-bottom: 12px; }
+    .resto { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .resto-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .resto h2 { font-size: 18px; margin: 0; letter-spacing: -0.02em; }
+    .name-ko { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .chef { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .badge.green { background: var(--gain-soft); color: var(--gain); }
+    .meta { font-size: 14px; }
+    .meta dt {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    .meta dd { margin: 2px 0 0; }
+    .site { font-size: 14px; }
+    .site a { color: var(--accent); text-decoration: none; }
+    .table-card { margin-bottom: 12px; overflow: hidden; }
+    .cmp-title {
+      padding: 12px 14px 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .cmp-list { list-style: none; margin: 0; padding: 8px 0; }
+    .cmp-item {
+      padding: 12px 14px;
+      border-top: 1px solid var(--line);
+    }
+    .cmp-item:first-child { border-top: 0; }
+    .cmp-name { font-weight: 700; font-size: 15px; }
+    .cmp-ko { font-size: 12px; color: var(--muted); }
+    .cmp-row { margin-top: 6px; font-size: 13px; }
+    .cmp-row span { color: var(--muted); display: inline-block; min-width: 36px; }
+    .note { margin-top: 12px; color: var(--muted); font-size: 13px; }
+    .note h3 { color: var(--ink); font-size: 14px; margin: 0 0 8px; }
+    .note ul { margin: 0; padding-left: 18px; }
+    .empty { color: var(--muted); padding: 16px; text-align: center; }
+
+    .to-top {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 40;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .to-top[hidden] { display: none; }
+    .stars label { font-size: 13px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+    .rate-value { min-width: 108px; }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="travel.html">← travel</a>
+    <h1>다낭 미쉐린 식당</h1>
+    <p class="sub">모바일 · 미쉐린 가이드 베트남 2026 · 다낭 47곳 · 1스타 1 · 빕 23 · 선정 23</p>
+
+    <details class="panel" open>
+      <summary>필터</summary>
+      <div class="filter-body">
+      <div class="controls">
+        <div>
+          <label>구분</label>
+          <div class="stars">
+            <label><input type="checkbox" name="dist" value="star" checked /> 1스타</label>
+            <label><input type="checkbox" name="dist" value="bib" checked /> 빕</label>
+            <label><input type="checkbox" name="dist" value="selected" checked /> 선정</label>
+          </div>
+        </div>
+        <div>
+          <label for="area">구</label>
+          <select id="area">
+            <option value="">전체</option>
+          </select>
+        </div>
+        <div>
+          <label for="cuisine">음식</label>
+          <select id="cuisine">
+            <option value="">전체</option>
+          </select>
+        </div>
+        <div>
+          <label for="lunch">점심 코스</label>
+          <select id="lunch">
+            <option value="">전체</option>
+            <option value="yes">있음</option>
+            <option value="no">없음·단품</option>
+          </select>
+        </div>
+        <div>
+          <label for="q">이름 검색</label>
+          <input id="q" type="search" placeholder="식당·한글명·음식" />
+        </div>
+      </div>
+      <div class="price-controls">
+        <div>
+          <label for="priceMax">미쉐린 가격대 최대</label>
+          <div class="rate-row">
+            <input id="priceMax" type="range" min="1" max="4" step="1" value="4" />
+            <span class="rate-value" id="priceMaxVal">₫₫₫₫</span>
+          </div>
+          <div class="hint">미쉐린 가이드에 적힌 ₫ 단계. 기본값은 최대라 모든 식당이 보인다.</div>
+        </div>
+        <div>
+          <label for="lunchMax">점심 코스 최대</label>
+          <div class="rate-row">
+            <input id="lunchMax" type="range" />
+            <span class="rate-value" id="lunchMaxVal">—</span>
+          </div>
+          <div class="hint">공식 사이트에 적힌 점심 코스만. 가격이 없으면 이 슬라이더에 걸리지 않음.</div>
+        </div>
+        <div>
+          <label for="dinnerMax">저녁 코스 최대</label>
+          <div class="rate-row">
+            <input id="dinnerMax" type="range" />
+            <span class="rate-value" id="dinnerMaxVal">—</span>
+          </div>
+          <div class="hint">공식 사이트에 적힌 저녁 코스만. 가격이 없으면 이 슬라이더에 걸리지 않음.</div>
+        </div>
+      </div>
+      </div>
+    </details>
+
+    <section class="kpis">
+      <article class="card">
+        <div class="kpi-label">표시 식당</div>
+        <div class="kpi-value" id="kpi-count">0</div>
+        <div class="kpi-sub" id="kpi-stars"></div>
+      </article>
+      <article class="card">
+        <div class="kpi-label">점심 코스 최저</div>
+        <div class="kpi-value" id="kpi-lunch">—</div>
+        <div class="kpi-sub" id="kpi-lunch-name"></div>
+      </article>
+      <article class="card">
+        <div class="kpi-label">저녁 코스 범위</div>
+        <div class="kpi-value" id="kpi-dinner">—</div>
+        <div class="kpi-sub">공식 사이트에 적힌 저녁 코스 기준</div>
+      </article>
+    </section>
+
+    <section class="chart-card">
+      <div class="chart-title">목록 구역 지도</div>
+      <p class="chart-hint">회색은 나머지 시. 색 구역을 누르면 그 구만 본다. 두 손가락으로 확대·축소, 끌어서 이동.</p>
+      <div class="map-box">
+        <div class="map-toolbar">
+          <button type="button" id="mapZoomIn" aria-label="확대">+</button>
+          <button type="button" id="mapZoomOut" aria-label="축소">−</button>
+          <button type="button" id="mapZoomReset" aria-label="원래 크기">맞춤</button>
+        </div>
+        <svg id="area-map" viewBox="0 0 720 700" role="img" aria-label="다낭 시 지도"></svg>
+        <ul class="map-legend" id="map-legend"></ul>
+      </div>
+    </section>
+
+    <section class="table-card">
+      <div class="cmp-title">비교</div>
+      <ul class="cmp-list" id="rows"></ul>
+    </section>
+
+    <section class="cards" id="cards"></section>
+
+    <section class="chart-card">
+      <div class="chart-title">구별 식당 수 (곳)</div>
+      <svg id="chart" viewBox="0 0 360 160" role="img" aria-label="구별 식당 수 가로 막대 그래프"></svg>
+    </section>
+
+    <footer class="note">
+      <h3>가정·한계</h3>
+      <ul>
+        <li>목록은 미쉐린 가이드 베트남 2026(2026년 6월 4일 발표) 다낭 47곳이다. 1스타 1, 빕 구르망 23, 선정 23. 넨은 그린 스타이자 선정이라 47곳에 한 번만 넣었다.</li>
+        <li>₫ 단계는 미쉐린 가이드 표기다. 동 금액은 공식 사이트에 적힌 코스만 넣었다. 길거리 음식은 단품이라 슬라이더를 통과한다.</li>
+        <li>호아끄엉(Hòa Cường)은 하이쩌우, 안하이(An Hải)는 선트라로 구를 맞춰 지도를 칠했다.</li>
+        <li>지도는 하이쩌우·타인케·선트라·응우한선 네 구를 색으로 구분하고, 껌레·리엔찌에우는 회색 맥락이다. 호아방 구는 잘라 냈다. 경계는 행정구역을 단순화한 것이고, 랜드마크는 대략 위치다. 식당 좌표·실시간 지도가 아니다. 카드의 구글 지도 링크는 식당명·주소 검색이다.</li>
+        <li>식당명·구·음식 한글은 병기 표기다. 예약·지도 검색은 원어를 쓴다.</li>
+        <li>가격·영업은 예약 전 공식 사이트와 미쉐린 페이지에서 다시 본다.</li>
+      </ul>
+      <h3>출처</h3>
+      <ul>
+        <li>목록·₫: Michelin Guide Vietnam 2026, Da Nang Region</li>
+        <li>주소: 다낭시 관광 포털(danangfantasticity) 영·일 목록</li>
+        <li>동 금액: La Maison 1888, Nén, Olivia’s Prime, The Temptation 공식 사이트</li>
+        <li>지도: geoBoundaries ADM2를 표시용으로 단순화</li>
+      </ul>
+    </footer>
+  </div>
+
+  <button type="button" class="to-top" id="toTop" hidden aria-label="맨 위로">↑</button>
+
+  <script>
+    const AREA_KO = {
+      "Hai Chau": "하이쩌우",
+      "Thanh Khe": "타인케",
+      "Son Tra": "선트라",
+      "Ngu Hanh Son": "응우한선"
+    };
+
+    const MAP_GEO = {
+      w: 720,
+      h: 700,
+      context: [
+        "M299.3,482.9L274.8,406.0L258.1,417.8L258.8,424.9L252.7,423.4L258.1,446.2L247.3,461.9L236.0,469.5L232.8,477.3L238.7,493.8L226.5,506.6L235.4,506.6L240.3,511.3L241.8,516.3L253.8,526.9L243.7,536.6L225.2,544.6L223.4,582.6L228.7,581.2L238.5,585.6L247.2,585.9L255.5,581.6L288.2,585.0L293.4,581.4L285.7,575.8L287.6,572.7L321.9,563.6L355.5,538.4L364.5,524.0L368.2,535.2L365.8,539.9L367.7,548.2L362.7,546.7L361.7,556.0L359.6,556.2L359.7,571.1L351.7,580.0L353.3,599.6L358.4,599.4L358.2,605.3L354.5,608.9L351.6,618.2L354.2,629.2L363.3,632.1L363.6,641.1L370.3,642.4L384.2,624.6L385.0,616.5L382.8,611.9L370.9,611.4L368.9,606.1L381.8,603.1L401.3,589.3L403.7,578.4L399.4,569.0L409.2,554.3L411.8,534.7L424.5,522.5L446.1,535.0L451.1,526.7L445.5,519.8L428.1,516.3L425.0,506.5L411.7,494.9L398.7,495.0L374.1,504.7L373.6,494.8L370.4,490.9L365.6,490.7L365.6,487.5L362.6,485.4L365.9,483.3L354.5,464.8L353.3,469.4L349.6,466.7L346.7,469.7L348.2,500.6L343.1,505.0L320.7,507.5L314.5,510.6L306.5,504.4Z",
+        "M271.5,408.4L265.7,391.4L263.2,389.7L265.5,384.9L265.0,377.1L245.2,365.0L250.0,357.7L202.9,326.1L178.8,302.6L159.7,278.6L154.2,266.7L156.5,260.8L161.2,261.2L161.8,259.4L151.2,256.3L141.5,245.6L138.9,241.1L134.7,215.0L142.8,194.9L145.7,194.0L151.3,199.2L160.5,200.4L167.5,197.9L174.6,189.4L175.6,184.7L172.0,180.4L168.4,167.6L168.5,155.1L176.2,140.3L188.2,136.2L193.5,137.7L194.3,142.8L198.4,147.0L202.4,148.1L210.5,145.4L211.2,136.5L205.9,134.8L204.0,129.0L212.0,117.3L208.7,108.7L210.7,98.5L209.0,90.7L216.5,70.0L232.1,67.5L238.8,60.2L243.7,62.4L248.0,60.1L260.7,60.7L265.8,57.6L267.4,50.5L275.1,43.4L288.0,46.1L293.1,41.4L306.2,42.4L309.8,45.8L313.6,45.8L310.9,33.9L313.0,31.4L314.3,18.0L299.1,24.2L268.1,29.4L259.1,35.9L241.2,34.4L231.2,29.6L219.8,29.5L214.8,35.7L200.1,44.0L186.1,47.2L178.6,58.4L143.7,86.8L129.4,92.6L103.1,90.6L89.3,80.5L84.5,82.1L77.7,79.4L70.2,82.3L61.0,89.5L60.4,94.7L57.3,96.4L59.9,104.7L59.3,119.0L64.4,140.4L61.1,151.5L64.2,156.5L62.9,173.4L59.1,186.5L46.6,195.9L43.6,204.6L63.7,204.0L66.3,212.2L64.2,225.8L67.3,230.7L64.8,234.5L64.8,244.5L68.9,251.7L75.4,279.5L83.4,292.3L104.1,283.0L110.3,272.9L124.9,266.8L125.9,268.7L124.7,279.2L111.8,285.3L112.6,287.8L117.4,288.6L117.9,291.5L116.9,295.2L113.7,295.7L113.9,301.9L109.9,304.8L120.1,309.6L127.8,322.7L137.1,324.7L143.9,334.0L141.8,335.7L127.5,328.8L116.4,328.9L117.7,337.0L113.8,351.9L119.8,364.5L120.2,390.5L137.9,392.2L146.4,394.9L154.0,402.4L161.9,401.6L158.4,426.3L149.6,436.0L147.6,441.6L163.8,459.4L172.1,464.9L181.3,479.7L189.6,476.3L205.2,475.2L225.1,482.0L226.8,477.8L232.8,477.3L236.0,469.5L247.3,461.9L258.1,446.2L252.7,423.4L258.8,424.9L258.1,417.8Z",
+      ],
+      areas: {
+        "Hai Chau": { d: "M412.3,495.3L418.6,480.2L416.6,461.6L413.2,453.0L400.2,433.0L396.3,423.7L394.5,361.1L382.7,316.4L368.5,323.2L362.6,330.9L357.9,334.0L345.5,336.0L346.2,341.3L349.5,339.4L357.6,342.9L359.5,345.6L356.4,355.1L344.3,364.6L353.4,373.2L358.8,368.7L364.5,396.8L359.7,421.9L354.3,430.8L351.8,422.2L349.1,420.3L340.5,421.6L340.3,420.5L343.4,419.8L339.3,409.6L332.5,398.9L311.2,399.9L310.7,406.7L303.8,414.0L305.1,418.6L297.5,423.2L318.9,474.9L299.3,482.9L306.5,504.4L316.3,511.2L320.7,507.5L342.6,505.1L347.7,501.6L348.2,485.7L346.9,480.2L348.4,475.6L346.7,469.7L349.6,466.7L353.3,469.4L354.5,464.8L365.9,483.3L362.6,485.4L365.6,487.5L365.6,490.7L370.4,490.9L373.6,494.8L374.1,504.7L390.0,499.7L398.7,495.0L405.2,493.8Z", cx: 357.6, cy: 437.3 },
+        "Thanh Khe": { d: "M299.3,482.9L318.9,474.9L297.5,423.2L305.1,418.6L303.8,414.0L310.7,406.7L311.2,399.9L332.5,398.9L339.3,409.6L343.4,419.8L340.3,420.5L340.5,421.6L349.1,420.3L351.8,422.2L354.3,430.8L359.7,421.9L364.5,396.8L358.8,368.7L353.4,373.2L344.3,364.6L338.9,367.9L338.1,371.7L332.9,374.2L318.4,376.8L308.3,376.4L272.5,368.5L250.0,357.7L245.2,365.0L265.0,377.1L265.5,384.9L263.2,389.7L265.7,391.4L271.5,408.4L274.8,406.0Z", cx: 309.2, cy: 404.2 },
+        "Son Tra": { d: "M401.3,434.4L415.9,434.0L423.0,427.2L448.2,420.1L446.0,408.7L444.8,382.1L447.5,360.0L453.3,337.0L458.0,328.3L462.0,315.8L473.6,303.6L482.7,300.8L488.3,303.0L492.8,311.7L498.6,316.9L497.9,319.5L503.5,317.4L503.6,313.7L505.5,311.6L512.2,309.5L519.2,313.9L524.8,312.4L528.4,314.1L544.8,296.5L558.6,291.6L562.4,292.8L567.7,291.5L578.9,295.7L582.2,304.0L581.3,308.6L587.4,315.0L594.8,317.5L600.5,315.1L604.6,311.1L602.7,290.6L605.3,279.5L608.8,273.8L620.2,272.9L631.6,262.7L646.6,265.9L653.7,264.0L660.3,258.0L676.3,259.7L674.2,256.1L675.7,254.6L675.2,251.0L670.5,248.4L665.3,240.3L657.8,233.5L652.7,220.1L639.9,199.5L633.8,196.5L631.4,192.9L626.0,192.9L622.2,189.4L619.9,189.6L615.6,195.1L612.4,196.3L610.1,204.1L611.5,213.2L604.3,223.0L605.8,239.9L601.6,243.5L592.7,245.8L585.8,241.7L579.4,240.5L561.9,217.3L546.7,209.0L536.8,207.4L533.5,208.4L523.6,212.4L520.0,217.7L516.3,219.4L506.8,214.9L502.8,207.1L503.6,206.2L500.8,205.1L503.2,203.7L503.2,201.8L498.8,201.3L492.4,195.9L483.3,183.8L480.1,173.0L476.3,168.4L474.6,168.9L471.8,166.4L457.1,163.5L451.3,160.8L442.6,162.9L433.4,170.7L433.1,174.1L427.9,177.4L422.6,175.5L415.1,182.0L408.2,175.3L404.6,176.0L404.1,179.6L407.3,184.6L406.6,191.1L408.1,193.9L402.5,198.1L402.5,207.1L399.9,212.8L396.6,216.9L390.2,215.1L389.1,219.7L382.0,225.2L379.4,230.8L380.5,238.1L382.4,240.4L380.7,243.5L375.2,245.2L370.4,241.4L365.7,241.1L359.7,250.0L363.2,251.7L372.3,264.5L374.6,264.7L374.1,259.1L375.3,256.0L382.2,251.6L384.3,253.3L385.3,257.5L392.1,262.9L404.1,261.6L408.8,264.2L407.9,266.9L410.1,264.6L412.1,268.6L423.1,271.1L425.9,275.2L428.7,273.3L433.5,273.5L433.9,275.9L430.1,278.6L433.8,289.1L434.5,296.8L420.5,325.4L415.0,320.3L418.4,312.1L415.4,301.4L427.9,297.3L422.5,288.2L419.5,290.6L419.3,293.4L420.3,294.2L421.4,290.6L425.6,295.7L411.7,300.9L397.4,308.9L394.9,308.7L392.8,304.0L400.0,302.5L396.8,281.3L388.9,282.8L385.3,285.4L387.8,304.6L390.3,305.9L392.2,304.0L394.1,308.5L391.6,309.2L390.5,312.4L382.7,316.4L386.2,332.9L393.8,356.6L395.8,419.9Z", cx: 500.0, cy: 310.0 },
+        "Ngu Hanh Son": { d: "M370.3,642.4L371.7,649.7L379.3,663.6L390.0,673.1L390.3,681.9L403.2,680.1L404.6,669.6L409.0,665.6L417.7,661.4L428.0,650.2L430.5,646.2L430.4,640.7L445.8,634.6L463.0,632.8L463.5,629.3L467.4,629.0L467.1,632.5L470.9,634.4L482.6,657.8L486.8,658.8L493.6,654.4L500.7,654.3L499.9,662.8L505.2,668.4L504.5,672.9L511.9,673.7L514.0,663.5L526.6,664.0L536.3,662.4L552.5,654.0L505.3,562.4L478.2,503.2L459.2,457.3L448.2,420.1L423.0,427.2L415.9,434.0L401.3,434.4L413.2,453.0L416.6,461.6L418.6,480.2L412.3,495.3L425.0,506.5L428.1,516.3L445.5,519.8L451.1,526.7L450.4,530.6L446.1,535.0L428.6,526.2L424.5,522.5L411.8,534.7L409.2,554.3L399.4,569.0L403.7,578.4L403.5,584.6L401.3,589.3L381.8,603.1L368.9,606.1L370.9,611.4L382.8,611.9L385.0,616.5L384.2,624.6Z", cx: 435.7, cy: 560.4 },
+      },
+      marks: [
+        { n: "미케 비치", x: 446.2, y: 413.7 },
+        { n: "한시장", x: 385.8, y: 390.1 },
+        { n: "용다리", x: 395.9, y: 408.5 },
+        { n: "대리석 산", x: 486.4, y: 557.7 },
+        { n: "선트라 반도", x: 524.2, y: 264.4 },
+        { n: "다낭 공항", x: 325.4, y: 453.0 },
+      ]
+    };
+
+
+    const AREA_COLOR = {
+      "Hai Chau": "#3b6fe0",
+      "Thanh Khe": "#e07a3d",
+      "Son Tra": "#1f9a8a",
+      "Ngu Hanh Son": "#7b5ea7"
+    };
+
+    const RESTAURANTS = [
+  {
+    "name": "La Maison 1888",
+    "nameKo": "라 메종 1888",
+    "dist": "star",
+    "green": false,
+    "area": "Son Tra",
+    "hood": "Sơn Trà · InterContinental",
+    "hoodKo": "선트라 · 인터컨티넨탈",
+    "address": "InterContinental Danang Sun Peninsula Resort",
+    "addressKo": "인터컨티넨탈 다낭 선 페닌슐라 리조트",
+    "cuisine": "French Contemporary",
+    "cuisineKo": "프렌치 컨템포러리",
+    "price": 4,
+    "lunchHas": false,
+    "lunchText": "점심 코스 없음(디너 시팅)",
+    "lunchVnd": null,
+    "dinnerText": "Lost in Paris Gourmand 5코스 5,999,000₫++ (에피큐리언 7코스 7,599,000₫++)",
+    "dinnerVnd": 5999000,
+    "website": "https://www.danang.intercontinental.com/dining/la-maison-1888/",
+    "source": "공식 사이트 2026-11 메뉴(5% 봉사료·8% VAT 별도). 2026-09부터 Heaven Level에서 영업"
+  },
+  {
+    "name": "Nén Danang",
+    "nameKo": "넨 다낭",
+    "dist": "selected",
+    "green": true,
+    "area": "Ngu Hanh Son",
+    "hood": "Ngũ Hành Sơn",
+    "hoodKo": "응우한선",
+    "address": "16 Mỹ Đa Tây 2",
+    "addressKo": "미다떠이 2길 16",
+    "cuisine": "Vietnamese Contemporary",
+    "cuisineKo": "베트남 컨템포러리",
+    "price": 4,
+    "lunchHas": true,
+    "lunchText": "점심 4코스 1,480,000₫ (월·수·금, 세금 포함 +8% 봉사료)",
+    "lunchVnd": 1480000,
+    "dinnerText": "Short 7코스 2,420,000₫ / Full 9코스 2,975,000₫ (세금 포함 +8% 봉사료)",
+    "dinnerVnd": 2420000,
+    "website": "https://restaurantnen.com/",
+    "source": "공식 사이트 2026-08 메뉴·danang.plus 2026-11 교차확인"
+  },
+  {
+    "name": "Ăn Thôi",
+    "nameKo": "안 토이",
+    "dist": "bib",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "114 Yên Bái",
+    "addressKo": "옌바이 거리 114",
+    "cuisine": "Vietnamese",
+    "cuisineKo": "베트남",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026 · 다낭시 관광 포털 주소"
+  },
+  {
+    "name": "Bà Đông",
+    "nameKo": "바 동",
+    "dist": "bib",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "141 Lê Duẩn",
+    "addressKo": "레주언 거리 141",
+    "cuisine": "Noodles",
+    "cuisineKo": "국수",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026 · 다낭시 관광 포털 주소"
+  },
+  {
+    "name": "Bà Vui",
+    "nameKo": "바 부이",
+    "dist": "bib",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "55 Lê Hồng Phong",
+    "addressKo": "레홍퐁 거리 55",
+    "cuisine": "Vietnamese",
+    "cuisineKo": "베트남",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "분 가·쏘이 가 단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026 신규 빕. 다낭시 관광 포털"
+  },
+  {
+    "name": "Bánh Bèo - Bánh đập",
+    "nameKo": "반 베오 · 반 답",
+    "dist": "bib",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "251 Phan Châu Trinh",
+    "addressKo": "판쩌우찐 거리 251",
+    "cuisine": "Street Food",
+    "cuisineKo": "길거리 음식",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026 신규 빕"
+  },
+  {
+    "name": "Bánh Xèo 76",
+    "nameKo": "반 세오 76",
+    "dist": "bib",
+    "green": false,
+    "area": "Ngu Hanh Son",
+    "hood": "Ngũ Hành Sơn",
+    "hoodKo": "응우한선",
+    "address": "85A Lê Văn Hưu",
+    "addressKo": "레반흐우 거리 85A",
+    "cuisine": "Vietnamese",
+    "cuisineKo": "베트남",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026 · 다낭시 관광 포털"
+  },
+  {
+    "name": "Bánh Xèo Tôm Nhảy Cô Ba",
+    "nameKo": "반 세오 똠 냐이 꼬 바",
+    "dist": "bib",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu · Hòa Cường",
+    "hoodKo": "하이쩌우 · 호아끄엉",
+    "address": "248 Trưng Nữ Vương",
+    "addressKo": "쯔응느브엉 거리 248",
+    "cuisine": "Vietnamese",
+    "cuisineKo": "베트남",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 시 관광 포털 일·영 목록을 거리명으로 보완"
+  },
+  {
+    "name": "Bé Ni 2",
+    "nameKo": "베 니 2",
+    "dist": "bib",
+    "green": false,
+    "area": "Son Tra",
+    "hood": "Sơn Trà · An Hải",
+    "hoodKo": "선트라 · 안하이",
+    "address": "228 Võ Nguyên Giáp",
+    "addressKo": "보응우옌잡 거리 228",
+    "cuisine": "Fish and Seafood",
+    "cuisineKo": "해산물",
+    "price": 2,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Bún Bò Bà Rơi (Hoà Cường)",
+    "nameKo": "분 보 바 로이",
+    "dist": "bib",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu · Hòa Cường",
+    "hoodKo": "하이쩌우 · 호아끄엉",
+    "address": "5 Phan Thành Tài",
+    "addressKo": "판타인타이 거리 5",
+    "cuisine": "Noodles",
+    "cuisineKo": "국수",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Bún Bò Huế Bà Thương",
+    "nameKo": "분 보 후에 바 트엉",
+    "dist": "bib",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "23 Trần Quốc Toản",
+    "addressKo": "쩐꾸옥또안 거리 23",
+    "cuisine": "Noodles",
+    "cuisineKo": "국수",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Bún Chả Cá 109",
+    "nameKo": "분 짜 까 109",
+    "dist": "bib",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "109 Nguyễn Chí Thanh",
+    "addressKo": "응우옌찌타인 거리 109",
+    "cuisine": "Noodles",
+    "cuisineKo": "국수",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Bún Chả Cá Hờn",
+    "nameKo": "분 짜 까 혼",
+    "dist": "bib",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "113/3 Nguyễn Chí Thanh",
+    "addressKo": "응우옌찌타인 거리 113/3",
+    "cuisine": "Noodles",
+    "cuisineKo": "국수",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Cô Chủ Nhỏ",
+    "nameKo": "꼬 쭈 뇨",
+    "dist": "bib",
+    "green": false,
+    "area": "Ngu Hanh Son",
+    "hood": "Ngũ Hành Sơn",
+    "hoodKo": "응우한선",
+    "address": "36 Phan Tứ",
+    "addressKo": "판뜨 거리 36",
+    "cuisine": "Street Food",
+    "cuisineKo": "길거리 음식",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Indian Aroma",
+    "nameKo": "인디언 아로마",
+    "dist": "bib",
+    "green": false,
+    "area": "Ngu Hanh Son",
+    "hood": "Ngũ Hành Sơn",
+    "hoodKo": "응우한선",
+    "address": "69 Hoài Thanh",
+    "addressKo": "호아이타인 거리 69",
+    "cuisine": "Indian",
+    "cuisineKo": "인도",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Lê Gia Khang (Ngũ Hành Sơn)",
+    "nameKo": "레 자 캉",
+    "dist": "bib",
+    "green": false,
+    "area": "Ngu Hanh Son",
+    "hood": "Ngũ Hành Sơn",
+    "hoodKo": "응우한선",
+    "address": "19 Lê Quang Đạo",
+    "addressKo": "레꽝다오 거리 19",
+    "cuisine": "Noodles",
+    "cuisineKo": "국수",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Mỳ Quảng Sứa Hồng Vân",
+    "nameKo": "미 꽝 스아 홍 반",
+    "dist": "bib",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "59C Lê Hồng Phong",
+    "addressKo": "레홍퐁 거리 59C",
+    "cuisine": "Street Food",
+    "cuisineKo": "길거리 음식",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Nam Hìn (Phan Thanh Street)",
+    "nameKo": "남 히엔",
+    "dist": "bib",
+    "green": false,
+    "area": "Thanh Khe",
+    "hood": "Thanh Khê",
+    "hoodKo": "타인케",
+    "address": "46 Phan Thanh",
+    "addressKo": "판타인 거리 46",
+    "cuisine": "Vietnamese",
+    "cuisineKo": "베트남",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Ngọc Chi",
+    "nameKo": "응옥 찌",
+    "dist": "bib",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "202 Hoàng Diệu",
+    "addressKo": "호앙지에우 거리 202",
+    "cuisine": "Vegetarian",
+    "cuisineKo": "채식",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Phú Hồng",
+    "nameKo": "푸 홍",
+    "dist": "bib",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "19 Yên Bái",
+    "addressKo": "옌바이 거리 19",
+    "cuisine": "Street Food",
+    "cuisineKo": "길거리 음식",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Quán Nhân",
+    "nameKo": "꽌 년",
+    "dist": "bib",
+    "green": false,
+    "area": "Ngu Hanh Son",
+    "hood": "Ngũ Hành Sơn",
+    "hoodKo": "응우한선",
+    "address": "83 Phan Tứ",
+    "addressKo": "판뜨 거리 83",
+    "cuisine": "Street Food",
+    "cuisineKo": "길거리 음식",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Quê Xưa (Hòa Cường)",
+    "nameKo": "꿰 스아",
+    "dist": "bib",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu · Hòa Cường",
+    "hoodKo": "하이쩌우 · 호아끄엉",
+    "address": "165 Núi Thành",
+    "addressKo": "누이타인 거리 165",
+    "cuisine": "Vietnamese",
+    "cuisineKo": "베트남",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Rang",
+    "nameKo": "랑",
+    "dist": "bib",
+    "green": false,
+    "area": "Ngu Hanh Son",
+    "hood": "Ngũ Hành Sơn",
+    "hoodKo": "응우한선",
+    "address": "384 Võ Nguyên Giáp",
+    "addressKo": "보응우옌잡 거리 384",
+    "cuisine": "Indian",
+    "cuisineKo": "인도",
+    "price": 2,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Shamballa",
+    "nameKo": "샴발라",
+    "dist": "bib",
+    "green": false,
+    "area": "Son Tra",
+    "hood": "Sơn Trà · An Hải",
+    "hoodKo": "선트라 · 안하이",
+    "address": "277 Trần Hưng Đạo",
+    "addressKo": "쩐흥다오 거리 277",
+    "cuisine": "Vegetarian",
+    "cuisineKo": "채식",
+    "price": 2,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Thìa Gỗ",
+    "nameKo": "티아 고",
+    "dist": "bib",
+    "green": false,
+    "area": "Ngu Hanh Son",
+    "hood": "Ngũ Hành Sơn",
+    "hoodKo": "응우한선",
+    "address": "53 Phan Thúc Duyện",
+    "addressKo": "판툭주옌 거리 53",
+    "cuisine": "Vietnamese",
+    "cuisineKo": "베트남",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털 일·영 목록"
+  },
+  {
+    "name": "Bánh Canh Yến (Hải Châu)",
+    "nameKo": "반 까인 옌",
+    "dist": "selected",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "253 Nguyễn Hoàng",
+    "addressKo": "응우옌호앙 거리 253",
+    "cuisine": "Street Food",
+    "cuisineKo": "길거리 음식",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Bánh Xèo Bà Dưỡng",
+    "nameKo": "반 세오 바 즈엉",
+    "dist": "selected",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "280/23 Hoàng Diệu",
+    "addressKo": "호앙지에우 거리 280/23",
+    "cuisine": "Vietnamese",
+    "cuisineKo": "베트남",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Bé Mặn",
+    "nameKo": "베 만",
+    "dist": "selected",
+    "green": false,
+    "area": "Son Tra",
+    "hood": "Sơn Trà",
+    "hoodKo": "선트라",
+    "address": "Lô 9 Võ Nguyên Giáp",
+    "addressKo": "보응우옌잡 9번 부지",
+    "cuisine": "Fish and Seafood",
+    "cuisineKo": "해산물",
+    "price": 3,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫₫₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫₫₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Bếp Cuốn",
+    "nameKo": "벱 꾸온",
+    "dist": "selected",
+    "green": false,
+    "area": "Son Tra",
+    "hood": "Sơn Trà · An Hải",
+    "hoodKo": "선트라 · 안하이",
+    "address": "S31-33 Trần Bạch Đằng",
+    "addressKo": "쩐박당 S31-33",
+    "cuisine": "Vietnamese",
+    "cuisineKo": "베트남",
+    "price": 2,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Bếp Hên",
+    "nameKo": "벱 헨",
+    "dist": "selected",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "47 Lê Hồng Phong",
+    "addressKo": "레홍퐁 거리 47",
+    "cuisine": "Vietnamese",
+    "cuisineKo": "베트남",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Bà Diệu (Tran Tong Street)",
+    "nameKo": "분 보 바 지에우",
+    "dist": "selected",
+    "green": false,
+    "area": "Thanh Khe",
+    "hood": "Thanh Khê",
+    "hoodKo": "타인케",
+    "address": "17 Trần Tống",
+    "addressKo": "쩐통 거리 17",
+    "cuisine": "Noodles",
+    "cuisineKo": "국수",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Bún Chả Cá Bà Hoa",
+    "nameKo": "분 짜 까 바 호아",
+    "dist": "selected",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "27 Lê Hồng Phong",
+    "addressKo": "레홍퐁 거리 27",
+    "cuisine": "Noodles",
+    "cuisineKo": "국수",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Bún Riêu Cua 39",
+    "nameKo": "분 리에우 꾸아 39",
+    "dist": "selected",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "39 Lê Hồng Phong",
+    "addressKo": "레홍퐁 거리 39",
+    "cuisine": "Noodles",
+    "cuisineKo": "국수",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Cơm Gà Lan",
+    "nameKo": "껌 가 란",
+    "dist": "selected",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu · Hòa Cường",
+    "hoodKo": "하이쩌우 · 호아끄엉",
+    "address": "520 Trưng Nữ Vương",
+    "addressKo": "쯔응느브엉 거리 520",
+    "cuisine": "Rice Dishes",
+    "cuisineKo": "쌀밥",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Dì Hoa (Hòa Cường)",
+    "nameKo": "지 호아",
+    "dist": "selected",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu · Hòa Cường",
+    "hoodKo": "하이쩌우 · 호아끄엉",
+    "address": "62/2A Núi Thành",
+    "addressKo": "누이타인 거리 62/2A",
+    "cuisine": "Small eats",
+    "cuisineKo": "분식",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Le Comptoir",
+    "nameKo": "르 콩투아르",
+    "dist": "selected",
+    "green": false,
+    "area": "Ngu Hanh Son",
+    "hood": "Ngũ Hành Sơn",
+    "hoodKo": "응우한선",
+    "address": "16 Chế Lan Viên",
+    "addressKo": "쩨란비엔 거리 16",
+    "cuisine": "French",
+    "cuisineKo": "프렌치",
+    "price": 3,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫₫₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫₫₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Luk Lak",
+    "nameKo": "룩 락",
+    "dist": "selected",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "28 Bạch Đằng",
+    "addressKo": "박당 거리 28",
+    "cuisine": "Vietnamese",
+    "cuisineKo": "베트남",
+    "price": 2,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Madame Lân",
+    "nameKo": "마담 란",
+    "dist": "selected",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "04 Bạch Đằng",
+    "addressKo": "박당 거리 4",
+    "cuisine": "Vietnamese",
+    "cuisineKo": "베트남",
+    "price": 2,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Mì Quảng 1A",
+    "nameKo": "미 꽝 1A",
+    "dist": "selected",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu",
+    "hoodKo": "하이쩌우",
+    "address": "5 Hải Phòng",
+    "addressKo": "하이퐁 거리 5",
+    "cuisine": "Noodles",
+    "cuisineKo": "국수",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Mì Quảng Cô Sáu",
+    "nameKo": "미 꽝 꼬 사우",
+    "dist": "selected",
+    "green": false,
+    "area": "Son Tra",
+    "hood": "Sơn Trà · An Hải",
+    "hoodKo": "선트라 · 안하이",
+    "address": "397 Trần Hưng Đạo",
+    "addressKo": "쩐흥다오 거리 397",
+    "cuisine": "Vietnamese",
+    "cuisineKo": "베트남",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "MỘC Quán Seafood",
+    "nameKo": "목 꽌",
+    "dist": "selected",
+    "green": false,
+    "area": "Son Tra",
+    "hood": "Sơn Trà · An Hải",
+    "hoodKo": "선트라 · 안하이",
+    "address": "26 Tô Hiến Thành",
+    "addressKo": "또히엔타인 거리 26",
+    "cuisine": "Fish and Seafood",
+    "cuisineKo": "해산물",
+    "price": 2,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Mỹ Hạnh Seafood",
+    "nameKo": "미 하인 시푸드",
+    "dist": "selected",
+    "green": false,
+    "area": "Son Tra",
+    "hood": "Sơn Trà · An Hải",
+    "hoodKo": "선트라 · 안하이",
+    "address": "03-05 Võ Nguyên Giáp",
+    "addressKo": "보응우옌잡 거리 3-5",
+    "cuisine": "Fish and Seafood",
+    "cuisineKo": "해산물",
+    "price": 3,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫₫₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫₫₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Năm Đảnh",
+    "nameKo": "남 다인",
+    "dist": "selected",
+    "green": false,
+    "area": "Son Tra",
+    "hood": "Sơn Trà",
+    "hoodKo": "선트라",
+    "address": "139/59/38 Trần Quang Khải",
+    "addressKo": "쩐꽝카이 거리 139/59/38",
+    "cuisine": "Fish and Seafood",
+    "cuisineKo": "해산물",
+    "price": 2,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Nu Đồ Kitchen",
+    "nameKo": "누 도 키친",
+    "dist": "selected",
+    "green": false,
+    "area": "Ngu Hanh Son",
+    "hood": "Ngũ Hành Sơn",
+    "hoodKo": "응우한선",
+    "address": "11/1 Lưu Quang Thuận",
+    "addressKo": "르우꽝투언 거리 11/1",
+    "cuisine": "Noodles",
+    "cuisineKo": "국수",
+    "price": 1,
+    "lunchHas": false,
+    "lunchText": "단품 · 미쉐린 가격대 ₫",
+    "lunchVnd": null,
+    "dinnerText": "단품 · 미쉐린 가격대 ₫",
+    "dinnerVnd": null,
+    "website": "",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Olivia's Prime",
+    "nameKo": "올리비아스 프라임",
+    "dist": "selected",
+    "green": false,
+    "area": "Hai Chau",
+    "hood": "Hải Châu · Indochina Mall",
+    "hoodKo": "하이쩌우 · 인도차이나 몰",
+    "address": "74 Bạch Đằng, Indochina Mall G1–G4",
+    "addressKo": "박당 거리 74 인도차이나 몰 1층",
+    "cuisine": "Steakhouse",
+    "cuisineKo": "스테이크",
+    "price": 4,
+    "lunchHas": false,
+    "lunchText": "알라카르트 스테이크(익스프레스 점심은 일시 중단 안내)",
+    "lunchVnd": null,
+    "dinnerText": "스트립 300g 1,055,000₫부터 · 토마호크 1,600g 6,400,000₫ (VAT 포함 +5% 봉사료)",
+    "dinnerVnd": 1055000,
+    "website": "https://oliviasprime.com/",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "Si Dining",
+    "nameKo": "시 다이닝",
+    "dist": "selected",
+    "green": false,
+    "area": "Ngu Hanh Son",
+    "hood": "Ngũ Hành Sơn",
+    "hoodKo": "응우한선",
+    "address": "01 Giang Châu 2",
+    "addressKo": "장쩌우 2길 1",
+    "cuisine": "Italian",
+    "cuisineKo": "이탈리안",
+    "price": 2,
+    "lunchHas": false,
+    "lunchText": "점심 코스 없음(디너 시팅)",
+    "lunchVnd": null,
+    "dinnerText": "일일 메뉴 · 공식 페이지에 가격 미게시",
+    "dinnerVnd": null,
+    "website": "https://sidiningdanang.com/",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  },
+  {
+    "name": "The Temptation",
+    "nameKo": "더 템테이션",
+    "dist": "selected",
+    "green": false,
+    "area": "Son Tra",
+    "hood": "Sơn Trà · An Hải",
+    "hoodKo": "선트라 · 안하이",
+    "address": "125 Hồ Nghinh",
+    "addressKo": "호응인 거리 125",
+    "cuisine": "French Contemporary",
+    "cuisineKo": "프렌치 컨템포러리",
+    "price": 3,
+    "lunchHas": true,
+    "lunchText": "Discovery 점심 2,450,000₫ / 채식 2,000,000₫ (VAT 포함)",
+    "lunchVnd": 2000000,
+    "dinnerText": "Degustation 3,100,000₫ · Temptation 4,150,000₫ · White 4,900,000₫ (VAT 포함)",
+    "dinnerVnd": 3100000,
+    "website": "https://thetemptation.com.vn/",
+    "source": "미쉐린 가이드 베트남 2026. 주소는 다낭시 관광 포털. 가격은 공식 사이트가 있는 곳만"
+  }
+];
+
+    const DIST_KO = { star: "1스타", bib: "빕 구르망", selected: "선정" };
+
+    const areaSel = document.getElementById("area");
+    const cuisineSel = document.getElementById("cuisine");
+    const lunchSel = document.getElementById("lunch");
+    const qInput = document.getElementById("q");
+    const priceMaxEl = document.getElementById("priceMax");
+    const lunchMaxEl = document.getElementById("lunchMax");
+    const dinnerMaxEl = document.getElementById("dinnerMax");
+    const distInputs = [...document.querySelectorAll('input[name="dist"]')];
+
+    function priceBounds(key) {
+      const vals = RESTAURANTS.map((r) => r[key]).filter((v) => v != null);
+      return { min: Math.min.apply(null, vals), max: Math.max.apply(null, vals) };
+    }
+
+    const lunchBound = priceBounds("lunchVnd");
+    const dinnerBound = priceBounds("dinnerVnd");
+
+    function setupSlider(el, bound) {
+      el.min = String(bound.min);
+      el.max = String(bound.max);
+      el.step = "1000";
+      el.value = String(bound.max);
+    }
+
+    setupSlider(lunchMaxEl, lunchBound);
+    setupSlider(dinnerMaxEl, dinnerBound);
+    priceMaxEl.value = "4";
+
+    const areaOrder = ["Hai Chau", "Thanh Khe", "Son Tra", "Ngu Hanh Son"];
+    const areas = areaOrder.filter((a) => RESTAURANTS.some((r) => r.area === a));
+    areaSel.innerHTML += areas.map((a) => {
+      const ko = AREA_KO[a] ? " (" + AREA_KO[a] + ")" : "";
+      return `<option value="${a}">${a}${ko}</option>`;
+    }).join("");
+
+    const cuisineMap = {};
+    RESTAURANTS.forEach((r) => {
+      if (!cuisineMap[r.cuisine]) cuisineMap[r.cuisine] = r.cuisineKo;
+    });
+    cuisineSel.innerHTML += Object.keys(cuisineMap)
+      .sort((a, b) => cuisineMap[a].localeCompare(cuisineMap[b], "ko"))
+      .map((c) => `<option value="${c}">${cuisineMap[c]} (${c})</option>`)
+      .join("");
+
+    function dong(n) {
+      return "₫".repeat(n);
+    }
+
+    function vnd(n) {
+      return n.toLocaleString("ko-KR") + "₫";
+    }
+
+    function loc(r) {
+      return r.hood + " (" + r.hoodKo + ")<br />" + r.address + " (" + r.addressKo + ")";
+    }
+
+    function mapsUrl(r) {
+      return "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(r.name + ", " + r.address + ", Đà Nẵng, Vietnam");
+    }
+
+    function michelinUrl(r) {
+      return "https://guide.michelin.com/vn/en/search?q=" + encodeURIComponent(r.name);
+    }
+
+    function readControls() {
+      return {
+        dists: distInputs.filter((el) => el.checked).map((el) => el.value),
+        area: areaSel.value,
+        cuisine: cuisineSel.value,
+        lunch: lunchSel.value,
+        priceMax: Number(priceMaxEl.value),
+        lunchMax: Number(lunchMaxEl.value),
+        dinnerMax: Number(dinnerMaxEl.value),
+        q: qInput.value.trim().toLowerCase()
+      };
+    }
+
+    function filterRestaurants(params) {
+      return RESTAURANTS.filter((r) => {
+        if (!params.dists.includes(r.dist)) return false;
+        if (params.area && r.area !== params.area) return false;
+        if (params.cuisine && r.cuisine !== params.cuisine) return false;
+        if (params.lunch === "yes" && !r.lunchHas) return false;
+        if (params.lunch === "no" && r.lunchHas) return false;
+        if (r.price > params.priceMax) return false;
+        if (r.lunchVnd != null && r.lunchVnd > params.lunchMax) return false;
+        if (r.dinnerVnd != null && r.dinnerVnd > params.dinnerMax) return false;
+        if (params.q) {
+          const hay = [r.name, r.nameKo, r.cuisine, r.cuisineKo, r.address].join(" ").toLowerCase();
+          if (!hay.includes(params.q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function compute(params) {
+      const rows = filterRestaurants(params);
+      const byDist = { star: 0, bib: 0, selected: 0, green: 0 };
+      const byArea = {};
+      let lunchMin = null;
+      let lunchName = "";
+      let dinnerMin = null;
+      let dinnerMax = null;
+
+      rows.forEach((r) => {
+        byDist[r.dist] += 1;
+        if (r.green) byDist.green += 1;
+        byArea[r.area] = (byArea[r.area] || 0) + 1;
+        if (r.lunchHas && r.lunchVnd != null && (lunchMin == null || r.lunchVnd < lunchMin)) {
+          lunchMin = r.lunchVnd;
+          lunchName = r.name + " (" + r.nameKo + ")";
+        }
+        if (r.dinnerVnd != null) {
+          dinnerMin = dinnerMin == null ? r.dinnerVnd : Math.min(dinnerMin, r.dinnerVnd);
+          dinnerMax = dinnerMax == null ? r.dinnerVnd : Math.max(dinnerMax, r.dinnerVnd);
+        }
+      });
+
+      const series = Object.keys(byArea)
+        .sort((a, b) => byArea[b] - byArea[a] || areaOrder.indexOf(a) - areaOrder.indexOf(b))
+        .map((name) => ({
+          name,
+          label: AREA_KO[name] || name,
+          value: byArea[name]
+        }));
+
+      return { rows, byDist, series, lunchMin, lunchName, dinnerMin, dinnerMax };
+    }
+
+    function writeKpis(model) {
+      document.getElementById("priceMaxVal").textContent = dong(Number(priceMaxEl.value));
+      document.getElementById("lunchMaxVal").textContent = vnd(Number(lunchMaxEl.value));
+      document.getElementById("dinnerMaxVal").textContent = vnd(Number(dinnerMaxEl.value));
+      document.getElementById("kpi-count").textContent = model.rows.length.toLocaleString("ko-KR") + "곳";
+      document.getElementById("kpi-stars").textContent =
+        "1스타 " + model.byDist.star +
+        " · 빕 " + model.byDist.bib +
+        " · 선정 " + model.byDist.selected +
+        (model.byDist.green ? " · 그린 " + model.byDist.green : "");
+      document.getElementById("kpi-lunch").textContent = model.lunchMin == null ? "—" : vnd(model.lunchMin);
+      document.getElementById("kpi-lunch-name").textContent = model.lunchName || "확인된 점심 코스 없음";
+      document.getElementById("kpi-dinner").textContent =
+        model.dinnerMin == null ? "—" : vnd(model.dinnerMin) + "–" + vnd(model.dinnerMax);
+    }
+
+    const mapView = { k: 1, x: 0, y: 0 };
+
+    function applyMapView() {
+      const stage = document.getElementById("map-stage");
+      if (!stage) return;
+      stage.setAttribute("transform", "translate(" + mapView.x + "," + mapView.y + ") scale(" + mapView.k + ")");
+    }
+
+    function zoomAt(mx, my, factor) {
+      const nk = Math.min(5.5, Math.max(1, mapView.k * factor));
+      const f = nk / mapView.k;
+      mapView.k = nk;
+      mapView.x = mx - (mx - mapView.x) * f;
+      mapView.y = my - (my - mapView.y) * f;
+      if (nk === 1) {
+        mapView.x = 0;
+        mapView.y = 0;
+      }
+      applyMapView();
+    }
+
+    function ensureMap() {
+      const svg = document.getElementById("area-map");
+      if (svg.querySelector("#map-stage")) return;
+      const W = MAP_GEO.w;
+      const H = MAP_GEO.h;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      let html = '<rect class="map-sea" width="' + W + '" height="' + H + '"></rect>';
+      html += '<g id="map-stage">';
+      html += '<g class="map-ctx">';
+      (MAP_GEO.context || []).forEach((d) => {
+        html += '<path d="' + d + '"></path>';
+      });
+      html += "</g>";
+      Object.keys(MAP_GEO.areas).forEach((id) => {
+        const a = MAP_GEO.areas[id];
+        html += '<g class="map-hit" data-area="' + id + '">';
+        html += '<path d="' + a.d + '"></path>';
+        html += '<text class="map-label" x="' + a.cx + '" y="' + (a.cy - 6) + '" text-anchor="middle">' + AREA_KO[id] + "</text>";
+        html += '<text class="map-count" x="' + a.cx + '" y="' + (a.cy + 12) + '" text-anchor="middle"></text>';
+        html += "</g>";
+      });
+      MAP_GEO.marks.forEach((m) => {
+        html += '<g class="map-pin">';
+        html += '<circle class="map-pin-dot" cx="' + m.x + '" cy="' + m.y + '" r="3.2"></circle>';
+        html += '<text class="map-pin-name" x="' + (m.x + 6) + '" y="' + (m.y + 3) + '">' + m.n + "</text>";
+        html += "</g>";
+      });
+      html += "</g>";
+      svg.innerHTML = html;
+      const legend = document.getElementById("map-legend");
+      legend.innerHTML = Object.keys(MAP_GEO.areas).map((id) => {
+        return '<li><i style="background:' + AREA_COLOR[id] + '"></i>' + AREA_KO[id] + "</li>";
+      }).join("");
+    }
+
+    function drawMap(series, selected) {
+      ensureMap();
+      const counts = {};
+      series.forEach((s) => { counts[s.name] = s.value; });
+      document.querySelectorAll("#map-stage .map-hit").forEach((g) => {
+        const id = g.getAttribute("data-area");
+        const n = counts[id] || 0;
+        const on = n > 0;
+        const pick = selected === id;
+        const color = AREA_COLOR[id];
+        const path = g.querySelector("path");
+        path.setAttribute("fill", on ? color : "#edeff2");
+        path.setAttribute("fill-opacity", on ? (pick ? "0.48" : "0.22") : "0.35");
+        path.setAttribute("stroke", on ? color : "#b8bec6");
+        path.setAttribute("stroke-width", pick ? "2.3" : "1.1");
+        g.querySelector(".map-count").textContent = on ? n + "곳" : "—";
+      });
+    }
+
+    function setupMapInteraction() {
+      const svg = document.getElementById("area-map");
+      const surface = svg.closest(".map-box") || svg;
+      let drag = null;
+      let pinch = null;
+
+      function svgFromClient(cx, cy) {
+        const rect = svg.getBoundingClientRect();
+        return {
+          x: (cx - rect.left) * (MAP_GEO.w / rect.width),
+          y: (cy - rect.top) * (MAP_GEO.h / rect.height),
+          sx: MAP_GEO.w / rect.width
+        };
+      }
+
+      function beginPinchFromTouches(touches) {
+        const a = touches[0];
+        const b = touches[1];
+        const cx = (a.clientX + b.clientX) / 2;
+        const cy = (a.clientY + b.clientY) / 2;
+        const p = svgFromClient(cx, cy);
+        pinch = {
+          dist: Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)),
+          k: mapView.k,
+          vx: mapView.x,
+          vy: mapView.y,
+          mx: p.x,
+          my: p.y,
+          cx: cx,
+          cy: cy
+        };
+        drag = null;
+        svg.classList.remove("is-panning");
+      }
+
+      function applyPinchFromTouches(touches) {
+        if (!pinch || touches.length < 2) return;
+        const a = touches[0];
+        const b = touches[1];
+        const dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+        const cx = (a.clientX + b.clientX) / 2;
+        const cy = (a.clientY + b.clientY) / 2;
+        const p = svgFromClient(cx, cy);
+        const nk = Math.min(5.5, Math.max(1, pinch.k * (dist / pinch.dist)));
+        const f = nk / pinch.k;
+        mapView.k = nk;
+        mapView.x = pinch.mx - (pinch.mx - pinch.vx) * f + (cx - pinch.cx) * p.sx;
+        mapView.y = pinch.my - (pinch.my - pinch.vy) * f + (cy - pinch.cy) * p.sx;
+        applyMapView();
+      }
+
+      function hitFromPoint(cx, cy) {
+        const node = document.elementFromPoint(cx, cy);
+        const hitEl = node && node.closest ? node.closest("[data-area]") : null;
+        return hitEl ? hitEl.getAttribute("data-area") : "";
+      }
+
+      function onToolbar(el) {
+        return el && el.closest && el.closest(".map-toolbar");
+      }
+
+      document.getElementById("mapZoomIn").addEventListener("click", () => {
+        zoomAt(MAP_GEO.w / 2, MAP_GEO.h / 2, 1.25);
+      });
+      document.getElementById("mapZoomOut").addEventListener("click", () => {
+        zoomAt(MAP_GEO.w / 2, MAP_GEO.h / 2, 0.8);
+      });
+      document.getElementById("mapZoomReset").addEventListener("click", () => {
+        mapView.k = 1;
+        mapView.x = 0;
+        mapView.y = 0;
+        applyMapView();
+      });
+
+      svg.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const rect = svg.getBoundingClientRect();
+        const mx = (e.clientX - rect.left) * (MAP_GEO.w / rect.width);
+        const my = (e.clientY - rect.top) * (MAP_GEO.h / rect.height);
+        zoomAt(mx, my, e.deltaY < 0 ? 1.18 : 1 / 1.18);
+      }, { passive: false });
+
+      svg.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        const hitEl = e.target.closest ? e.target.closest("[data-area]") : null;
+        drag = {
+          x: e.clientX,
+          y: e.clientY,
+          vx: mapView.x,
+          vy: mapView.y,
+          moved: false,
+          hit: hitEl ? hitEl.getAttribute("data-area") : null
+        };
+        svg.classList.add("is-panning");
+        svg.setPointerCapture(e.pointerId);
+      });
+      svg.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse" || !drag) return;
+        const dx = e.clientX - drag.x;
+        const dy = e.clientY - drag.y;
+        if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+        drag.moved = true;
+        const p = svgFromClient(e.clientX, e.clientY);
+        mapView.x = drag.vx + dx * p.sx;
+        mapView.y = drag.vy + dy * p.sx;
+        applyMapView();
+      });
+      svg.addEventListener("pointerup", (e) => {
+        if (e.pointerType !== "mouse" || !drag) return;
+        const moved = drag.moved;
+        const hit = drag.hit;
+        drag = null;
+        svg.classList.remove("is-panning");
+        if (moved || !hit) return;
+        areaSel.value = areaSel.value === hit ? "" : hit;
+        render();
+      });
+      svg.addEventListener("pointercancel", (e) => {
+        if (e.pointerType !== "mouse") return;
+        drag = null;
+        svg.classList.remove("is-panning");
+      });
+
+      surface.addEventListener("touchstart", (e) => {
+        if (onToolbar(e.target)) return;
+        if (e.touches.length >= 2) {
+          e.preventDefault();
+          beginPinchFromTouches(e.touches);
+          return;
+        }
+        if (pinch) return;
+        e.preventDefault();
+        const t = e.touches[0];
+        drag = {
+          x: t.clientX,
+          y: t.clientY,
+          vx: mapView.x,
+          vy: mapView.y,
+          moved: false,
+          hit: hitFromPoint(t.clientX, t.clientY)
+        };
+        svg.classList.add("is-panning");
+      }, { passive: false });
+
+      surface.addEventListener("touchmove", (e) => {
+        if (onToolbar(e.target) && e.touches.length < 2) return;
+        e.preventDefault();
+        if (e.touches.length >= 2) {
+          if (!pinch) beginPinchFromTouches(e.touches);
+          applyPinchFromTouches(e.touches);
+          return;
+        }
+        if (pinch || !drag) return;
+        const t = e.touches[0];
+        const dx = t.clientX - drag.x;
+        const dy = t.clientY - drag.y;
+        if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+        drag.moved = true;
+        const p = svgFromClient(t.clientX, t.clientY);
+        mapView.x = drag.vx + dx * p.sx;
+        mapView.y = drag.vy + dy * p.sx;
+        applyMapView();
+      }, { passive: false });
+
+      surface.addEventListener("touchend", (e) => {
+        if (e.touches.length >= 2) return;
+        if (pinch) {
+          pinch = null;
+          drag = null;
+          svg.classList.remove("is-panning");
+          return;
+        }
+        if (!drag) return;
+        const moved = drag.moved;
+        const hit = drag.hit;
+        drag = null;
+        svg.classList.remove("is-panning");
+        if (e.touches.length > 0) return;
+        if (moved || !hit) return;
+        areaSel.value = areaSel.value === hit ? "" : hit;
+        render();
+      }, { passive: false });
+
+      surface.addEventListener("touchcancel", () => {
+        pinch = null;
+        drag = null;
+        svg.classList.remove("is-panning");
+      });
+    }
+
+    function drawChart(series) {
+      const svg = document.getElementById("chart");
+      const W = 360;
+      const rowH = 32;
+      const pad = { t: 8, r: 36, b: 8, l: 108 };
+      const n = series.length;
+      const H = Math.max(80, pad.t + pad.b + n * rowH);
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      const innerW = W - pad.l - pad.r;
+      const max = Math.max(1, ...series.map((s) => s.value));
+
+      let bars = "";
+      series.forEach((s, i) => {
+        const y = pad.t + i * rowH;
+        const w = (s.value / max) * innerW;
+        bars += `<text class="tick" x="${pad.l - 8}" y="${y + 16}" text-anchor="end">${s.label}</text>`;
+        bars += `<rect x="${pad.l}" y="${y + 6}" width="${Math.max(w, 0)}" height="16" fill="#0b5fff"></rect>`;
+        bars += `<text class="tick" x="${pad.l + w + 6}" y="${y + 18}">${s.value}</text>`;
+      });
+
+      svg.innerHTML = series.length
+        ? bars
+        : `<text class="tick" x="180" y="40" text-anchor="middle">표시할 식당이 없습니다</text>`;
+    }
+
+    function distBadge(r) {
+      let html = '<span class="badge">' + DIST_KO[r.dist] + "</span>";
+      if (r.green) html += ' <span class="badge green">Green Star</span>';
+      return html;
+    }
+
+    function siteLinks(r) {
+      const bits = [];
+      if (r.website) {
+        bits.push('<a href="' + r.website + '" target="_blank" rel="noopener">공식 사이트</a>');
+      }
+      bits.push('<a href="' + michelinUrl(r) + '" target="_blank" rel="noopener">미쉐린</a>');
+      bits.push('<a href="' + mapsUrl(r) + '" target="_blank" rel="noopener">구글 지도</a>');
+      return bits.join(" · ") + " · " + r.source;
+    }
+
+    function writeCards(rows) {
+      const root = document.getElementById("cards");
+      if (!rows.length) {
+        root.innerHTML = '<div class="empty">조건에 맞는 식당이 없습니다.</div>';
+        return;
+      }
+      root.innerHTML = rows.map((r) => `
+        <article class="panel resto">
+          <div class="resto-top">
+            <div>
+              <h2>${r.name}</h2>
+              <div class="name-ko">${r.nameKo}</div>
+            </div>
+            <div class="badges">${distBadge(r)}</div>
+          </div>
+          <dl class="meta">
+            <dt>위치</dt>
+            <dd>${loc(r)}</dd>
+            <dt>점심</dt>
+            <dd>${r.lunchText}</dd>
+            <dt>저녁</dt>
+            <dd>${r.dinnerText}</dd>
+            <dt>가격대</dt>
+            <dd>${dong(r.price)}</dd>
+            <dt>음식</dt>
+            <dd>${r.cuisineKo} (${r.cuisine})</dd>
+          </dl>
+          <div class="site">${siteLinks(r)}</div>
+        </article>
+      `).join("");
+    }
+
+    function writeTable(rows) {
+      const body = document.getElementById("rows");
+      if (!rows.length) {
+        body.innerHTML = '<li class="empty">조건에 맞는 식당이 없습니다.</li>';
+        return;
+      }
+      body.innerHTML = rows.map((r) => `
+        <li class="cmp-item">
+          <div class="cmp-name">${DIST_KO[r.dist]} · ${r.name}</div>
+          <div class="cmp-ko">${r.nameKo} · ${r.hoodKo} · ${dong(r.price)}</div>
+          <div class="cmp-row"><span>점심</span>${r.lunchText}</div>
+          <div class="cmp-row"><span>저녁</span>${r.dinnerText}</div>
+        </li>
+      `).join("");
+    }
+
+    function render() {
+      const params = readControls();
+      const model = compute(params);
+      writeKpis(model);
+      writeTable(model.rows);
+      writeCards(model.rows);
+      drawMap(model.series, params.area);
+      drawChart(model.series);
+    }
+
+    document.querySelectorAll(".panel input, .panel select").forEach((el) => {
+      el.addEventListener("input", render);
+    });
+    setupMapInteraction();
+    render();
+
+    (function () {
+      const btn = document.getElementById("toTop");
+      if (!btn) return;
+      function scroller() {
+        return document.scrollingElement || document.documentElement;
+      }
+      function y() {
+        return scroller().scrollTop || window.pageYOffset || 0;
+      }
+      function sync() {
+        btn.hidden = y() < 320;
+      }
+      ["scroll", "touchmove", "wheel"].forEach((ev) => {
+        window.addEventListener(ev, sync, { passive: true, capture: true });
+        document.addEventListener(ev, sync, { passive: true, capture: true });
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("scroll", sync, { passive: true });
+      }
+      btn.addEventListener("click", () => {
+        const el = scroller();
+        if (el.scrollTo) el.scrollTo({ top: 0, behavior: "smooth" });
+        else el.scrollTop = 0;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      sync();
+    })();
+
+  </script>
+</body>
+</html>
